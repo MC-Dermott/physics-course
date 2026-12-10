@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the physics course guide (same idea as mymathscourse.github.io).
 Edit LINKS / LEVELS, run `python3 build.py`, publish this folder (e.g. GitHub Pages).
-Timeline pages are the pupil/parent guides copied from each level's Course hub."""
+Course Details pages (timeline.html) are the pupil/parent guides copied from each level's Course hub."""
 import os, shutil, html
 here = os.path.dirname(os.path.abspath(__file__))
 P = os.path.dirname(here)
@@ -68,9 +68,9 @@ for k,t,b,g,kw,course,guide in LEVELS:
     practice = card("practice.html", "Practise", "Question practice in the app and the explanation trainer", "✏️")
     if guide:
         shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")) if os.path.isdir(os.path.join(here,k)) else (os.makedirs(os.path.join(here,k)), shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")))
-        tl = card(f"{k}/timeline.html".replace(f"{k}/",""), "Timeline", "What we are learning each week, tests and key dates", "🗓️")
+        tl = card("timeline.html", "Course Details", "What we are learning each week, tests and key dates", "🗓️")
     else:
-        tl = soon("Timeline", "Coming soon", "🗓️")
+        tl = soon("Course Details", "Coming soon", "🗓️")
     body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{tl}</ul>'
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
