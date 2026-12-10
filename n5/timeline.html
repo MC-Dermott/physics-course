@@ -46,7 +46,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font
 </head>
 <body>
 <header><div class="in"><h1>National 5 Physics: what is happening and when</h1>
-<p>Tests, homework and topics for 2026–27, for pupils and parents. Last updated 2 December 2026.</p></div></header>
+<p>Tests, homework and topics for 2026–27, for pupils and parents. Last updated 10 December 2026.</p></div></header>
 <main>
 <section class="card next" aria-live="polite" id="next"></section>
 <section class="card"><h2>Key dates</h2>
@@ -54,7 +54,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font
 <ul class="keydates" id="keydates"></ul></section>
 <section class="card"><h2>How you can help</h2><ul>
 <li>Check the next test date and start revising a week before.</li>
-<li>Ask to see the one-page summary sheet for the current topic (linked below each week).</li>
+<li>Each week lists the worksheet used in class and the homework question sheet. The one-page summary of the key knowledge is on each worksheet: scan the QR code in its top-right corner.</li>
 <li>Homework is set in the week shown. Your teacher will give the hand-in day.</li></ul></section>
 <h2 style="margin-top:26px">Week by week</h2>
 <button class="toggle" id="past" type="button" aria-expanded="false">Show earlier weeks</button>
@@ -70,13 +70,13 @@ const WEEKS = [
 "n": 1,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Pupils return on Thursday 13 August.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2026-08-17",
@@ -91,20 +91,6 @@ const WEEKS = [
 "Measure instantaneous speed with a light gate",
 "Calculate acceleration and describe how to measure it"
 ],
-"summaries": [
-[
-"Speed and velocity",
-"https://drive.google.com/file/d/1_9Yfh3UaR8CaBj5WCA-Q_5L6CDW5P9kL/view"
-],
-[
-"Speed and acceleration",
-"https://drive.google.com/file/d/1wdgu6RUVt4xj87cZQJP2BY1HKATId-KH/view"
-],
-[
-"2D displacement",
-"https://drive.google.com/file/d/1mcCFExwGFW1vGgJPXgEU8-RXdgDyJEbc/view"
-]
-],
 "events": [],
 "hw": [
 "Speed and acceleration recap"
@@ -116,7 +102,21 @@ const WEEKS = [
 "https://drive.google.com/file/d/16Y_rujVQPxdU4Z9IGVZ1izzTvDmNtfRU/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Speed and velocity",
+"https://drive.google.com/file/d/1V95DDDgFfq6taoeS4mR7c9UajN7BfvP5/view"
+],
+[
+"Speed and acceleration",
+"https://drive.google.com/file/d/1A2cj17p-vrY9A23VjJhiTSs1Ik7vPIW5/view"
+],
+[
+"2D displacement",
+"https://drive.google.com/file/d/1oq9GWw3PqNHIGyQmEHxaKi1uiiupZ2Fx/view"
+]
+]
 },
 {
 "date": "2026-08-24",
@@ -130,20 +130,6 @@ const WEEKS = [
 "Add vectors in one dimension",
 "Find displacement by scale diagram and by calculation",
 "Find velocity by scale diagram and by calculation"
-],
-"summaries": [
-[
-"Speed and velocity",
-"https://drive.google.com/file/d/1_9Yfh3UaR8CaBj5WCA-Q_5L6CDW5P9kL/view"
-],
-[
-"Speed and acceleration",
-"https://drive.google.com/file/d/1wdgu6RUVt4xj87cZQJP2BY1HKATId-KH/view"
-],
-[
-"2D displacement",
-"https://drive.google.com/file/d/1mcCFExwGFW1vGgJPXgEU8-RXdgDyJEbc/view"
-]
 ],
 "events": [],
 "hw": [
@@ -160,7 +146,21 @@ const WEEKS = [
 "https://drive.google.com/file/d/1Lofi9G5E58VoHv_yAMdqg-ldhnPMIBuh/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Speed and velocity",
+"https://drive.google.com/file/d/1V95DDDgFfq6taoeS4mR7c9UajN7BfvP5/view"
+],
+[
+"Speed and acceleration",
+"https://drive.google.com/file/d/1A2cj17p-vrY9A23VjJhiTSs1Ik7vPIW5/view"
+],
+[
+"2D displacement",
+"https://drive.google.com/file/d/1oq9GWw3PqNHIGyQmEHxaKi1uiiupZ2Fx/view"
+]
+]
 },
 {
 "date": "2026-08-31",
@@ -178,16 +178,6 @@ const WEEKS = [
 "Explain constant velocity using balanced forces",
 "Use F = ma, including forces at right angles"
 ],
-"summaries": [
-[
-"Velocity–time graphs",
-"https://drive.google.com/file/d/1KeLRfflS_bXswW3pJ5DJEeZjh8c2KVKs/view"
-],
-[
-"Forces",
-"https://drive.google.com/file/d/1Cuti8s_pgE8QbnlMDWDL0oKFWSWu_1if/view"
-]
-],
 "events": [],
 "hw": [
 "Newton’s laws"
@@ -199,7 +189,17 @@ const WEEKS = [
 "https://drive.google.com/file/d/1iuE8bcl-0Z429PPEA43ySZcGWz1Vpoq_/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Velocity–time graphs",
+"https://drive.google.com/file/d/1tz3tLR5rjAaui1KFWOENejOYsrc8LEuP/view"
+],
+[
+"Forces",
+"https://drive.google.com/file/d/1wOtJkkDZAl291NHXifyBSfovfpg95_OH/view"
+]
+]
 },
 {
 "date": "2026-09-07",
@@ -215,25 +215,25 @@ const WEEKS = [
 "Investigate range against horizontal velocity",
 "Explain the horizontal and vertical motion separately"
 ],
-"summaries": [
-[
-"Forces",
-"https://drive.google.com/file/d/1Cuti8s_pgE8QbnlMDWDL0oKFWSWu_1if/view"
-],
-[
-"Projectiles",
-"https://drive.google.com/file/d/1-BJwYFznhAwqc_EIRYS4MfieoZBWbel-/view"
-],
-[
-"Projectiles and energy",
-"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "Projectile practical: range against horizontal velocity",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Forces",
+"https://drive.google.com/file/d/1wOtJkkDZAl291NHXifyBSfovfpg95_OH/view"
+],
+[
+"Projectiles",
+"https://drive.google.com/file/d/1hY3TQkTLeWeXribUL1t70uvhvCWugmhN/view"
+],
+[
+"Energy",
+"https://drive.google.com/file/d/15ExiUlP6J4RRW51JwArQlEwy_58cHFlR/view"
+]
+]
 },
 {
 "date": "2026-09-14",
@@ -250,20 +250,6 @@ const WEEKS = [
 "Calculate gravitational potential energy",
 "Calculate kinetic energy"
 ],
-"summaries": [
-[
-"Projectiles",
-"https://drive.google.com/file/d/1-BJwYFznhAwqc_EIRYS4MfieoZBWbel-/view"
-],
-[
-"Projectiles and energy",
-"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
-],
-[
-"Energy",
-"https://drive.google.com/file/d/134-aQZQNSfpTlwo3dyz1O8px3-Ws7eIU/view"
-]
-],
 "events": [],
 "hw": [
 "Projectiles"
@@ -275,7 +261,17 @@ const WEEKS = [
 "https://drive.google.com/file/d/1uD_ZIWrTyKCzWN4fFjgAcG2uHZUK2ZGt/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Projectiles",
+"https://drive.google.com/file/d/1hY3TQkTLeWeXribUL1t70uvhvCWugmhN/view"
+],
+[
+"Energy",
+"https://drive.google.com/file/d/15ExiUlP6J4RRW51JwArQlEwy_58cHFlR/view"
+]
+]
 },
 {
 "date": "2026-09-21",
@@ -287,16 +283,6 @@ const WEEKS = [
 "learn": [
 "Explain energy transfers",
 "Solve conservation of energy problems"
-],
-"summaries": [
-[
-"Energy",
-"https://drive.google.com/file/d/134-aQZQNSfpTlwo3dyz1O8px3-Ws7eIU/view"
-],
-[
-"Projectiles and energy",
-"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
-]
 ],
 "events": [
 [
@@ -319,6 +305,16 @@ const WEEKS = [
 "Learning outcomes with past paper questions (Dynamics sections)",
 "https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
 ]
+],
+"worksheets": [
+[
+"Energy",
+"https://drive.google.com/file/d/15ExiUlP6J4RRW51JwArQlEwy_58cHFlR/view"
+],
+[
+"Projectiles",
+"https://drive.google.com/file/d/1hY3TQkTLeWeXribUL1t70uvhvCWugmhN/view"
+]
 ]
 },
 {
@@ -332,16 +328,6 @@ const WEEKS = [
 "Define electric current",
 "Use Q = It"
 ],
-"summaries": [
-[
-"Electrical charge carriers",
-"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
-],
-[
-"Charge carriers and circuit rules",
-"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
-]
-],
 "events": [],
 "hw": [
 "Current and charge"
@@ -353,7 +339,17 @@ const WEEKS = [
 "https://drive.google.com/file/d/1Kb8OpVxWUb16rVL-xUoe4vvbwm0jHcTi/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/17TG_bifTpyjo8HiK5wqI3Oc2CZNN3mCj/view"
+],
+[
+"Series and parallel circuits",
+"https://drive.google.com/file/d/1criluqc59HVDyKKSXu0eu4u7sUFfnneK/view"
+]
+]
 },
 {
 "date": "2026-10-05",
@@ -366,16 +362,6 @@ const WEEKS = [
 "Sketch the paths of charged particles in electric fields",
 "Explain what the voltage of a supply measures"
 ],
-"summaries": [
-[
-"Electrical charge carriers",
-"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
-],
-[
-"Charge carriers and circuit rules",
-"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
-]
-],
 "events": [],
 "hw": [
 "Ohm’s law"
@@ -387,13 +373,24 @@ const WEEKS = [
 "https://drive.google.com/file/d/1qmCleDvJ95X8wKX5fOYduwzKG6vUszqn/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/17TG_bifTpyjo8HiK5wqI3Oc2CZNN3mCj/view"
+],
+[
+"Series and parallel circuits",
+"https://drive.google.com/file/d/1criluqc59HVDyKKSXu0eu4u7sUFfnneK/view"
+]
+]
 },
 {
 "date": "2026-10-12",
 "kind": "break",
 "title": "October break",
-"note": "School closed."
+"note": "School closed.",
+"worksheets": []
 },
 {
 "date": "2026-10-19",
@@ -406,18 +403,18 @@ const WEEKS = [
 "Describe the difference between a.c. and d.c.",
 "Identify a source from an oscilloscope trace"
 ],
-"summaries": [
-[
-"Electrical charge carriers",
-"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "October break ends: pupils return on Thursday 22 October.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/17TG_bifTpyjo8HiK5wqI3Oc2CZNN3mCj/view"
+]
+]
 },
 {
 "date": "2026-10-26",
@@ -432,24 +429,6 @@ const WEEKS = [
 "Calculate total resistance",
 "Carry out the Ohm’s law experiment",
 "Use V = IR and find R from a V–I graph"
-],
-"summaries": [
-[
-"Series and parallel circuits",
-"https://drive.google.com/file/d/15TjFqigwJdVM-L6OlSv9Yn-J0DcJmcaS/view"
-],
-[
-"Ohm’s law",
-"https://drive.google.com/file/d/1nJnf-NTjNh-feQzVJPPoCnqQ6MQcYtQF/view"
-],
-[
-"Charge carriers and circuit rules",
-"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
-],
-[
-"Ohm’s law and potential dividers",
-"https://drive.google.com/file/d/1ozPvskt99-E2Xbr6ku4z2k7qUJel_JVS/view"
-]
 ],
 "events": [],
 "hw": [
@@ -466,7 +445,25 @@ const WEEKS = [
 "https://drive.google.com/file/d/1qde-fApkg8Y4FJwPXC63eUXiTUcpmfhW/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Series and parallel circuits",
+"https://drive.google.com/file/d/1criluqc59HVDyKKSXu0eu4u7sUFfnneK/view"
+],
+[
+"Ohm’s law",
+"https://drive.google.com/file/d/1d5wcuZc8EQAwLqBTE4k5ncjhJaN7OCDS/view"
+],
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/17TG_bifTpyjo8HiK5wqI3Oc2CZNN3mCj/view"
+],
+[
+"Potential dividers and transistors",
+"https://drive.google.com/file/d/1c0ScK0cVClJFPuTjxExzquZsGvDlwMs8/view"
+]
+]
 },
 {
 "date": "2026-11-02",
@@ -480,16 +477,6 @@ const WEEKS = [
 "Identify circuit symbols and say what each component does",
 "Explain LED and transistor circuits",
 "Explain how a transistor switching circuit works"
-],
-"summaries": [
-[
-"Potential dividers and transistors",
-"https://drive.google.com/file/d/1UYQf8qFqDj-noV_4OdeVFPBRpk6GAMUs/view"
-],
-[
-"Ohm’s law and potential dividers",
-"https://drive.google.com/file/d/1ozPvskt99-E2Xbr6ku4z2k7qUJel_JVS/view"
-]
 ],
 "events": [
 [
@@ -507,7 +494,17 @@ const WEEKS = [
 "https://drive.google.com/file/d/1Sx3uW_J-D7Jml2wOn8GF14oTLn3yKcRg/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Potential dividers and transistors",
+"https://drive.google.com/file/d/1c0ScK0cVClJFPuTjxExzquZsGvDlwMs8/view"
+],
+[
+"Ohm’s law",
+"https://drive.google.com/file/d/1d5wcuZc8EQAwLqBTE4k5ncjhJaN7OCDS/view"
+]
+]
 },
 {
 "date": "2026-11-09",
@@ -520,12 +517,6 @@ const WEEKS = [
 "Use P = E/t",
 "Use P = IV, P = I²R and P = V²/R",
 "Choose the correct fuse"
-],
-"summaries": [
-[
-"Electrical power",
-"https://drive.google.com/file/d/11P9PTpxU7wgAV_crRgHhSPAC9rYkqleT/view"
-]
 ],
 "events": [
 [
@@ -548,6 +539,12 @@ const WEEKS = [
 "Learning outcomes with past paper questions (Electricity sections)",
 "https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
 ]
+],
+"worksheets": [
+[
+"Electrical power",
+"https://drive.google.com/file/d/1adzUwBXz0U118kcp6eD90NTOoTE-0ORv/view"
+]
 ]
 },
 {
@@ -563,12 +560,6 @@ const WEEKS = [
 "Investigate and use the three gas laws",
 "Explain each gas law using the kinetic model"
 ],
-"summaries": [
-[
-"Gas laws and the kinetic model",
-"https://drive.google.com/file/d/1AHRs6yzMI5uW276rx6RHrMY-KWQsCBdv/view"
-]
-],
 "events": [],
 "hw": [
 "Specific heat capacity"
@@ -580,7 +571,13 @@ const WEEKS = [
 "https://drive.google.com/file/d/1uXoRqWXEn-m2p7uNJqMP7LthPWOHvVSU/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Gas laws and the kinetic model",
+"https://drive.google.com/file/d/1nUVYYVujbgFV0o1lm-0xo7aThMMo2sDm/view"
+]
+]
 },
 {
 "date": "2026-11-23",
@@ -594,16 +591,6 @@ const WEEKS = [
 "Use conservation of energy in heating problems",
 "Use Eh = ml for fusion and vaporisation",
 "Solve mixed heating problems"
-],
-"summaries": [
-[
-"Specific heat capacity",
-"https://drive.google.com/file/d/1fQ9C8qcthy89CyJrkngXZbL9Di7VQJYT/view"
-],
-[
-"Specific latent heat",
-"https://drive.google.com/file/d/1hKcjmXP2fUbBOPmsApNBuOkqtS2lqeTY/view"
-]
 ],
 "events": [
 [
@@ -620,6 +607,16 @@ const WEEKS = [
 "Learning outcomes with past paper questions (Properties of Matter sections)",
 "https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
 ]
+],
+"worksheets": [
+[
+"Specific heat capacity",
+"https://drive.google.com/file/d/1HJ2-WLLHVsdgXlFl8OKIZ7eaJTB1v4aD/view"
+],
+[
+"Specific latent heat",
+"https://drive.google.com/file/d/1l0dsZd-j0MFiW7LsppAy4TAaE3e-r6xL/view"
+]
 ]
 },
 {
@@ -628,7 +625,6 @@ const WEEKS = [
 "n": 16,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "review",
@@ -638,7 +634,8 @@ const WEEKS = [
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2026-12-07",
@@ -646,7 +643,6 @@ const WEEKS = [
 "n": 17,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "prelim",
@@ -661,7 +657,8 @@ const WEEKS = [
 "Prelim learning outcomes with past paper questions",
 "https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
 ]
-]
+],
+"worksheets": []
 },
 {
 "date": "2026-12-14",
@@ -676,12 +673,6 @@ const WEEKS = [
 "Calculate absorbed dose, equivalent dose and dose rate",
 "Compare doses and recall the safety limits",
 "Describe uses of nuclear radiation"
-],
-"summaries": [
-[
-"Nuclear radiation and dosimetry",
-"https://drive.google.com/file/d/1tlf4rTWeLIKsWH9SPCqekypMLD64cL4y/view"
-]
 ],
 "events": [
 [
@@ -699,7 +690,13 @@ const WEEKS = [
 "https://drive.google.com/file/d/1684hqSRO5couXQRvTj1kbinp7naKeCkt/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Nuclear radiation and dosimetry",
+"https://drive.google.com/file/d/1tEFTBzhc9S_qeCdiMHJJPmy6NoWdS46C/view"
+]
+]
 },
 {
 "date": "2026-12-21",
@@ -707,19 +704,20 @@ const WEEKS = [
 "n": 19,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Term ends on Tuesday 22 December.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2026-12-28",
 "kind": "break",
 "title": "Christmas holidays",
-"note": "School closed until Tuesday 5 January."
+"note": "School closed until Tuesday 5 January.",
+"worksheets": []
 },
 {
 "date": "2027-01-04",
@@ -734,18 +732,18 @@ const WEEKS = [
 "Use the wave equations",
 "Draw and compare diffraction patterns"
 ],
-"summaries": [
-[
-"Wave parameters and behaviours",
-"https://drive.google.com/file/d/1JYWTEktoNgxZF2ajCfWVXLVFfh8VgxZ8/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Pupils return on Tuesday 5 January.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Wave parameters and behaviours",
+"https://drive.google.com/file/d/19B85I-2pnP3KmVu2lynxjo69UUouQJo7/view"
+]
+]
 },
 {
 "date": "2027-01-11",
@@ -760,21 +758,21 @@ const WEEKS = [
 "Describe refraction",
 "Label ray diagrams"
 ],
-"summaries": [
-[
-"Electromagnetic spectrum",
-"https://drive.google.com/file/d/1To_-jxNGUyPzVp-2Jkvp977W6AMs-ZJN/view"
-],
-[
-"Refraction of light",
-"https://drive.google.com/file/d/1oVZ6TDQ_H2KmE5m7rXKbcEMc25xrTbBA/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Electromagnetic spectrum",
+"https://drive.google.com/file/d/1BlieF7Hd0-oqvMz6DNkMLo9ZUrhUoLIk/view"
+],
+[
+"Refraction of light",
+"https://drive.google.com/file/d/1VFW9rZ37Gd28Fi_aNRyLDDF010bWzDk-/view"
+]
+]
 },
 {
 "date": "2027-01-18",
@@ -782,7 +780,6 @@ const WEEKS = [
 "n": 22,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "test",
@@ -792,7 +789,8 @@ const WEEKS = [
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-01-25",
@@ -800,7 +798,6 @@ const WEEKS = [
 "n": 23,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "assign",
@@ -812,7 +809,8 @@ const WEEKS = [
 ],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-02-01",
@@ -820,7 +818,6 @@ const WEEKS = [
 "n": 24,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "assign",
@@ -830,7 +827,8 @@ const WEEKS = [
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-02-08",
@@ -838,7 +836,6 @@ const WEEKS = [
 "n": 25,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "assign",
@@ -849,7 +846,8 @@ const WEEKS = [
 "prac": "",
 "note": "Mid-term holiday starts Friday 12 February.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-02-15",
@@ -862,18 +860,18 @@ const WEEKS = [
 "Use A = N/t",
 "Name sources of background radiation"
 ],
-"summaries": [
-[
-"Half-life, fission and fusion",
-"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Mid-term holiday until Wednesday 17 February; pupils return on Thursday 18 February.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1QYvbc-qBEj12P6f8rWlVqCt4ksxXmw8X/view"
+]
+]
 },
 {
 "date": "2027-02-22",
@@ -886,12 +884,6 @@ const WEEKS = [
 "Find half-life from graphs and numbers",
 "Describe an experiment to measure half-life"
 ],
-"summaries": [
-[
-"Half-life, fission and fusion",
-"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
-]
-],
 "events": [],
 "hw": [
 "Radiation 2"
@@ -903,7 +895,13 @@ const WEEKS = [
 "https://drive.google.com/file/d/1onlG0jEtnqlMAhnsHFe7V68SD4H1Ov6d/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1QYvbc-qBEj12P6f8rWlVqCt4ksxXmw8X/view"
+]
+]
 },
 {
 "date": "2027-03-01",
@@ -915,12 +913,6 @@ const WEEKS = [
 "learn": [
 "Describe fission and chain reactions",
 "Describe fusion and plasma containment"
-],
-"summaries": [
-[
-"Half-life, fission and fusion",
-"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
-]
 ],
 "events": [
 [
@@ -938,7 +930,13 @@ const WEEKS = [
 "https://drive.google.com/file/d/1EYlL11-CxG8phyNb39BDp888ADvoiMWY/view"
 ]
 ],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1QYvbc-qBEj12P6f8rWlVqCt4ksxXmw8X/view"
+]
+]
 },
 {
 "date": "2027-03-08",
@@ -957,21 +955,21 @@ const WEEKS = [
 "Explain how the electromagnetic spectrum is used in astronomy",
 "Identify elements from line spectra"
 ],
-"summaries": [
-[
-"Space exploration",
-"https://drive.google.com/file/d/14veg9EGKK96J8MtCIQRKcESG0J_LDDNz/view"
-],
-[
-"Cosmology",
-"https://drive.google.com/file/d/1nj9xVVvCXWz4Km-sR9hyqd2aoKfB6cyj/view"
-]
-],
 "events": [],
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Space exploration",
+"https://drive.google.com/file/d/1qh-mmQAST2dd4sgf4O_phRdwzgxNe2V6/view"
+],
+[
+"Cosmology",
+"https://drive.google.com/file/d/1Kq76odvnI4nzrihrV8sDqobDgwVdZKpp/view"
+]
+]
 },
 {
 "date": "2027-03-15",
@@ -985,12 +983,6 @@ const WEEKS = [
 "Apply Newton’s laws to rockets",
 "Use W = mg on other planets"
 ],
-"summaries": [
-[
-"Space exploration",
-"https://drive.google.com/file/d/14veg9EGKK96J8MtCIQRKcESG0J_LDDNz/view"
-]
-],
 "events": [
 [
 "test",
@@ -1000,7 +992,13 @@ const WEEKS = [
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": [
+[
+"Space exploration",
+"https://drive.google.com/file/d/1qh-mmQAST2dd4sgf4O_phRdwzgxNe2V6/view"
+]
+]
 },
 {
 "date": "2027-03-22",
@@ -1010,25 +1008,27 @@ const WEEKS = [
 "Revision"
 ],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Last day before Easter is Thursday 25 March.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-03-29",
 "kind": "break",
 "title": "Easter holidays",
-"note": "School closed."
+"note": "School closed.",
+"worksheets": []
 },
 {
 "date": "2027-04-05",
 "kind": "break",
 "title": "Easter holidays",
-"note": "School closed until Monday 12 April."
+"note": "School closed until Monday 12 April.",
+"worksheets": []
 },
 {
 "date": "2027-04-12",
@@ -1036,7 +1036,6 @@ const WEEKS = [
 "n": 32,
 "topics": [],
 "learn": [],
-"summaries": [],
 "events": [
 [
 "prelim",
@@ -1046,7 +1045,8 @@ const WEEKS = [
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-04-19",
@@ -1056,12 +1056,12 @@ const WEEKS = [
 "Revision"
 ],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-04-26",
@@ -1071,13 +1071,13 @@ const WEEKS = [
 "Revision"
 ],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "May break starts Friday 30 April.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-05-03",
@@ -1087,13 +1087,13 @@ const WEEKS = [
 "Revision"
 ],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "note": "Pupils return on Wednesday 5 May.",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 },
 {
 "date": "2027-05-10",
@@ -1103,12 +1103,12 @@ const WEEKS = [
 "Revision"
 ],
 "learn": [],
-"summaries": [],
 "events": [],
 "hw": [],
 "prac": "",
 "hwlinks": [],
-"lo": []
+"lo": [],
+"worksheets": []
 }
 ];
 // ===== display code =====
@@ -1142,7 +1142,7 @@ document.getElementById("weeks").innerHTML = WEEKS.map(w => {
   const lk = (arr) => arr.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ");
   const hw = (w.hw || []).length ? `<div class="row"><span class="lab">Homework set</span> ${w.hw.map(esc).join(", ")}${(w.hwlinks || []).length ? "<br>Question sheets: " + lk(w.hwlinks) : ""}</div>` : "";
   const lo = (w.lo || []).length ? `<div class="row"><span class="lab">What is assessed</span> ${lk(w.lo)}</div>` : "";
-  const sum = (w.summaries || []).length ? `<div class="row"><span class="lab">Summary sheets</span> ${w.summaries.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div>` : "";
+  const sum = (w.worksheets || []).length ? `<div class="row"><span class="lab">Worksheets</span> ${lk(w.worksheets)}</div>` : "";
   return `<section class="${cls}" ${past ? "data-past" : ""}><h3>${now ? '<span class="tagnow">This week</span>' : ""}Week of ${fmt(w.date)} <small>${esc(topics)}</small></h3>
     ${ev ? `<div class="row">${ev}</div>` : ""}${lo}${w.prac ? `<div class="row"><span class="lab">Practical</span> ${esc(w.prac)}</div>` : ""}${hw}${learn}${sum}${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}</section>`;
 }).join("");

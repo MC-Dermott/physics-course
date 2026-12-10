@@ -1804,8 +1804,8 @@ function render(){nav();({practise,examples,principles,progress})[S.tab]();windo
 /* ───────────────────────── PRACTISE ───────────────────────── */
 const LV=[
  ['Level 1 — Guided','Two steps. Pick the key principle, then build the explanation by tapping the links in a logical order.'],
- ['Level 2 — Structured','The same steps with no options: write the key principle, then write every link in order. Reveal the model chain and mark yourself.'],
- ['Level 3 — Full question','Write the whole answer as in the exam, then check against the mark scheme.']];
+ ['Level 2 — Write it yourself','Pick the key principle from a list, then write your own explanation. The number of marks tells you how many points to make; then mark yourself against the scheme.'],
+ ['Level 3 — Exam style','No options at all: state the key principle yourself, then write your own explanation, and mark both against the model answer.']];
 function topicOptions(){
  let h='<option value="all">All topics</option>',u='';
  TOPICS.forEach(t=>{if(t.u!==u){if(u)h+='</optgroup>';h+=`<optgroup label="${esc(t.u)}">`;u=t.u}
@@ -1839,8 +1839,9 @@ function startSet(){
 function next(){
  S.cur=S.queue.shift();
  if(!S.cur){S.queue=[];startSet();return}
- S.stage=0;S.sel={};S.self={};S.ticks=[];S.showEx=false;S.openScore=undefined;S.pOpts=null;S.lOpts=null;S.lk=[];
+ S.stage=0;S.sel={};S.self={};S.ticks=[];S.showEx=false;S.openScore=undefined;S.pOpts=null;S.lOpts=null;S.lk=[];S.t1='';S.t3='';
  S.bld=null;
+ if(S.level===2)S.pOpts=principleOptions(S.cur);
  if(S.level===1){S.pOpts=principleOptions(S.cur);S.lOpts=linkOptions(S.cur);
   if(S.cur.build){const n=S.cur.pts.length;let it;let g=0;do{it=shuffle(S.cur.pts.map((_,x)=>x))}while(!S.cur.build.any&&g++<20&&it.every((v,x)=>v===S.cur.build.order[x]));
    S.bld={items:it,placed:[],mistakes:0,msg:'',done:false}}}
@@ -1918,36 +1919,52 @@ function builderTap(i){
  else{b.mistakes++;b.msg=b.placed.length?'Not next. What does the last statement lead to?':'That is not the first link. What has to be true before anything else can follow?'}
  question();
 }
+/* Levels 2 and 3: write the explanation yourself. L2 picks the principle from a list, L3 states it unaided. */
+const pMark=q=>S.level===2?((S.pOpts&&S.sel.p!==undefined&&S.pOpts[S.sel.p].ok)?1:0):(S.self.s1==='y'?1:0);
+const gotMarks=q=>q.open?(S.openScore===undefined?0:S.openScore):S.ticks.filter(Boolean).length;
+const scoreText=q=>`Principle ${pMark(q)}/1 · Explanation ${gotMarks(q)}/${q.marks} · <b>Total ${pMark(q)+gotMarks(q)}/${1+q.marks}</b>`;
+const recW=q=>rec(S.level,q.id,pMark(q)+gotMarks(q));
 function level2(q){
- const a=S.stage;let h='';
- h+=`<div class="step"><h3><span class="badge">Step 1</span> Name the key principle you will use</h3>
-  <textarea id="t1" placeholder="Write the principle in your own words…" ${a>0?'disabled':''}>${esc(S.t1||'')}</textarea>`;
+ let h=`<div class="step"><h3><span class="badge">Step 1</span> Which key principle do you need?</h3>${optsHTML(S.pOpts,'p')}`;
+ if(S.sel.p!==undefined){const ok=S.pOpts[S.sel.p].ok;
+  h+=`<div class="fb ${ok?'ok':'no'}">${ok?'Yes — that is the principle this question is built on.':'Not quite. The other options are real physics, but this question depends on: <b>'+esc(TOP[q.t].pr[q.pr])+'</b>'}</div>`}
+ h+='</div>';
+ if(S.sel.p!==undefined)h+=writeStep(q);
+ return h;
+}
+function level3(q){
+ const a=S.stage;
+ let h=`<div class="step"><h3><span class="badge">Step 1</span> State the key principle you will use</h3>
+  <textarea id="t1" placeholder="Write the principle in your own words, with no options to choose from…" ${a>0?'disabled':''}>${esc(S.t1||'')}</textarea>`;
  if(a===0)h+=`<p><button class="btn" id="r1">Show the model principle</button></p>`;
  else{h+=`<div class="reveal prin"><b>Model principle:</b> ${esc(TOP[q.t].pr[q.pr])}</div>${selfBtns('s1','Did you identify it?')}`}
  h+='</div>';
- if(a>=1&&S.self.s1!==undefined&&q.build){
-  const n=q.pts.length,ord=q.build.order;
-  h+=`<div class="step"><h3><span class="badge b2">Step 2</span> Write the ${n} links, in order</h3><p class="mute" style="margin:0 0 6px">Your explanation needs ${n} links${q.build.any?' (they are independent, so any order works)':q.kind==='justify'?': the reasons build up to the conclusion, which comes last here (in the exam you can state it first)':', each following from the one before'}. Write one short statement in each box, with no options to help.</p>`;
-  for(let i=0;i<n;i++){
-   h+=`<div style="margin:8px 0"><b>Link ${i+1}</b><textarea class="lk" data-i="${i}" style="min-height:62px" placeholder="Link ${i+1}…" ${a>1?'disabled':''}>${esc(S.lk[i]||'')}</textarea>`;
-   if(a>1)h+=`<div class="reveal"><b>Model link ${i+1}:</b> ${esc(q.pts[ord[i]])}</div>${selfBtns('l'+i,'Did you have this link?')}`;
-   h+='</div>';
+ if(a>=1&&S.self.s1!==undefined)h+=writeStep(q);
+ return h;
+}
+function writeStep(q){
+ const tot=q.marks,rev=S.stage>=2;
+ const need=q.open?'This is an open-ended question: 3 marks, awarded for your level of understanding. Develop several linked ideas rather than listing facts.'
+  :`This question is worth <b>${tot} mark${tot>1?'s':''}</b>: you need <b>${tot} separate point${tot>1?'s':''}</b>, each linking the principle to what happens in this situation.`;
+ let h=`<div class="step"><h3><span class="badge b2">Step 2</span> Write your explanation</h3><p class="mute" style="margin:0 0 6px">${need}</p>
+  <textarea id="t3" style="min-height:150px" placeholder="Write the answer as you would in the exam…" ${rev?'disabled':''}>${esc(S.t3||'')}</textarea>`;
+ if(!rev)h+=`<p><button class="btn" id="r3">Show the mark scheme</button></p>`;
+ h+='</div>';
+ if(rev){
+  if(q.open){
+   h+=`<div class="card"><h3 style="margin-top:0">Open-ended question — mark yourself 0 to 3</h3><p class="mute" style="margin:0 0 4px">Responses may include ideas such as:</p><ul class="pr">${q.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${OPEN_D.map(d=>`<label class="rad"><input type="radio" name="os" value="${d[0]}" ${S.openScore!==undefined&&S.openScore===+d[0]?'checked':''}><span><b>${d[0]}</b> — ${esc(d[1])}</span></label>`).join('')}
+    <div class="score" id="sc3">${scoreText(q)}</div></div>`;
+  }else{
+   h+=`<div class="card"><h3 style="margin-top:0">Mark yourself, one mark per point</h3>
+   ${q.pts.map((p,i)=>`<label class="pt"><input type="checkbox" data-i="${i}" ${S.ticks[i]?'checked':''}><span>${esc(p)}</span></label>`).join('')}
+   ${q.avoid?`<div class="avoid"><b>Careful:</b> ${esc(q.avoid)}</div>`:''}
+   ${q.gate?`<div class="tip">In this question the first point must be right to score the rest — a wrong decision earns no marks for the justification.</div>`:''}
+   <div class="score" id="sc3">${scoreText(q)}</div></div>`;
   }
-  if(a===1)h+=`<p><button class="btn" id="r2">Show the model chain</button></p>`;
-  h+='</div>';
- }else if(a>=1&&S.self.s1!==undefined){
-  h+=`<div class="step"><h3><span class="badge b2">Step 2</span> Link the principle to the question</h3>
-   <textarea id="t2" placeholder="Now apply it: cause → effect, in the context of this question…" ${a>1?'disabled':''}>${esc(S.t2||'')}</textarea>`;
-  if(a===1)h+=`<p><button class="btn" id="r2">Show the model answer</button></p>`;
-  else h+=`<div class="reveal"><b>Model link:</b> ${esc(q.links[0])}</div>${selfBtns('s2','Did your link say the same thing?')}`;
-  h+='</div>';
- }
- const bdone=q.build&&a>=2&&q.pts.every((_,i)=>S.self['l'+i]!==undefined);
- if(bdone||(!q.build&&a>=2&&S.self.s2!==undefined)){
-  const ly=q.build?q.pts.filter((_,i)=>S.self['l'+i]==='y').length:0;
-  const sc=(S.self.s1==='y'?1:0)+(q.build?(ly===q.pts.length?1:0):(S.self.s2==='y'?1:0));
-  h+=markScheme(q)+`<div class="card"><span class="score">${sc}/2 steps right</span>${q.build?` <span class="mute">(${ly} of ${q.pts.length} links)</span>`:''}<div class="row" style="margin-top:8px"><button class="btn" id="nx">Next question</button><button class="btn ghost" id="bk">Back to topics</button></div></div>`;
-  rec(2,q.id,sc);
+  h+=`<div class="reveal prin"><b>The key principle behind this question:</b> ${esc(TOP[q.t].pr[q.pr])}</div>
+   <div class="reveal"><b>A model answer, linked:</b> ${esc(q.links[0])}</div>
+   <div class="card"><div class="row"><button class="btn" id="nx">Next question</button><button class="btn ghost" id="bk">Back to topics</button></div></div>`;
  }
  return h;
 }
@@ -1956,30 +1973,6 @@ function selfBtns(k,label){
  return `<div class="row"><span class="mute">${label}</span>
   <button class="btn ${v==='y'?'':'ghost'}" data-s="${k}" data-v="y" ${v?'disabled':''}>Yes</button>
   <button class="btn ${v==='n'?'':'ghost'}" data-s="${k}" data-v="n" ${v?'disabled':''}>Not really</button></div>`;
-}
-function level3(q){
- const a=S.stage;
- let h=`<div class="step"><h3>Write your full answer</h3><textarea id="t3" style="min-height:160px" placeholder="Write the answer as you would in the exam…" ${a>0?'disabled':''}>${esc(S.t3||'')}</textarea>`;
- if(a===0)h+=`<p><button class="btn" id="r3">Show the mark scheme</button></p>`;
- h+='</div>';
- if(a>0){
-  const tot=q.marks;const got=q.open?(S.openScore===undefined?0:S.openScore):S.ticks.filter(Boolean).length;
-  if(q.open){
-   h+=`<div class="card"><h3 style="margin-top:0">Open-ended question — mark yourself 0 to 3</h3><p class="mute" style="margin:0 0 4px">Responses may include ideas such as:</p><ul class="pr">${q.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-    ${OPEN_D.map(d=>`<label class="rad"><input type="radio" name="os" value="${d[0]}" ${S.openScore!==undefined&&S.openScore===+d[0]?'checked':''}><span><b>${d[0]}</b> — ${esc(d[1])}</span></label>`).join('')}
-    <div class="score" id="sc3">${S.openScore===undefined?'Choose a mark':got+'/3'}</div></div>`;
-  }else{
-   h+=`<div class="card"><h3 style="margin-top:0">Mark yourself, one mark per point</h3>
-   ${q.pts.map((p,i)=>`<label class="pt"><input type="checkbox" data-i="${i}" ${S.ticks[i]?'checked':''}><span>${esc(p)}</span></label>`).join('')}
-   ${q.avoid?`<div class="avoid"><b>Careful:</b> ${esc(q.avoid)}</div>`:''}
-   ${q.gate?`<div class="tip">In this question the first point must be right to score the rest — a wrong decision earns no marks for the justification.</div>`:''}
-   <div class="score" id="sc3">${got}/${tot}</div></div>`;
-  }
-  h+=`<div class="reveal prin"><b>The key principle behind this question:</b> ${esc(TOP[q.t].pr[q.pr])}</div>
-   <div class="reveal"><b>A model answer, linked:</b> ${esc(q.links[0])}</div>
-   <div class="card"><div class="row"><button class="btn" id="nx">Next question</button><button class="btn ghost" id="bk">Back to topics</button></div></div>`;
- }
- return h;
 }
 const OPEN_D=[['3','Good understanding: the physics is correct and relevant, and the ideas are linked logically so the question is fully answered.'],['2','Reasonable understanding: relevant physics is used, but there are gaps, minor errors or the link between ideas is not complete.'],['1','Limited understanding: some relevant physics is stated, but it is not applied to the question or has a significant error.'],['0','No relevant physics, or the answer does not address the question.']];
 const openDesc=()=>'<div class="tip"><b>How the 3 marks are decided:</b><br>'+OPEN_D.map(d=>'<b>'+d[0]+'</b> — '+d[1]).join('<br>')+'</div>';
@@ -1993,13 +1986,12 @@ function bind(q){
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('#nx',next);on('#bk',()=>{S.cur=null;render()});
  on('#r1',()=>{S.t1=$('#t1').value;S.stage=1;question()});
- on('#r2',()=>{S.t2=$('#t2')?$('#t2').value:'';S.lk=[...document.querySelectorAll('.lk')].map(t=>t.value);S.stage=2;question()});
- on('#r3',()=>{S.t3=$('#t3').value;S.stage=1;S.ticks=q.pts.map(()=>false);question()});
+ on('#r3',()=>{S.t3=$('#t3').value;S.stage=2;S.ticks=q.pts.map(()=>false);recW(q);question()});
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.self[b.dataset.s]=b.dataset.v;question()});
  document.querySelectorAll('.pt input').forEach(c=>c.onchange=()=>{
   S.ticks[+c.dataset.i]=c.checked;
-  const g=S.ticks.filter(Boolean).length;$('#sc3').textContent=g+'/'+q.marks;rec(3,q.id,g)});
- document.querySelectorAll('.rad input').forEach(c=>c.onchange=()=>{S.openScore=+c.value;$('#sc3').textContent=S.openScore+'/3';rec(3,q.id,S.openScore)});
+  $('#sc3').innerHTML=scoreText(q);recW(q)});
+ document.querySelectorAll('.rad input').forEach(c=>c.onchange=()=>{S.openScore=+c.value;$('#sc3').innerHTML=scoreText(q);recW(q)});
 }
 
 /* ───────────────────────── EXAMPLES / PRINCIPLES / PROGRESS ───────────────────────── */
@@ -2022,7 +2014,7 @@ function progress(){
  <p class="mute">A topic shows ✓ at a level when every question has been answered with full marks at least once.</p>
  <button class="btn ghost" id="reset">Clear my progress</button></div>`+PIO.html()+
  byUnit(t=>{const qs=QS.filter(q=>q.t===t.k);
-  const cell=l=>{const full=qs.filter(q=>st(l,q.id)===(l===1||l===2?2:q.marks)).length;return `<span class="pill ${full===qs.length?'done':''}">L${l} ${full===qs.length?'✓':full+'/'+qs.length}</span>`};
+  const cell=l=>{const full=qs.filter(q=>st(l,q.id)===(l===1?2:1+q.marks)).length;return `<span class="pill ${full===qs.length?'done':''}">L${l} ${full===qs.length?'✓':full+'/'+qs.length}</span>`};
   return `<div class="card tcard"><span>${esc(t.n)}</span><span>${cell(1)}${cell(2)}${cell(3)}</span></div>`});
  PIO.wire();
  $('#reset').onclick=()=>{if(confirm('Clear all saved progress in this browser?')){store={};save();render()}};
