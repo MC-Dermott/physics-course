@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National 5 Physics: dates for pupils and parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1C6670;--deep:#0E3A42;--sand:#F3C64F;--bg:#F3F6F5;--card:#fff;--ink:#14282C;--muted:#4C6367;--line:#D5E0DE;--test:#B3402A;--assign:#6B4FA0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Lexend",system-ui,sans-serif;line-height:1.25;margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:26px 16px 22px}
+.in{max-width:900px;margin:0 auto}
+header p{margin:6px 0 0;color:#CFE0E2}
+main{max-width:900px;margin:0 auto;padding:16px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.card h2{font-size:20px;margin-bottom:8px}
+.next{border-left:6px solid var(--sand)}
+.next .big{font:700 22px/1.3 "Lexend",sans-serif}
+ul{margin:6px 0 0;padding-left:20px}
+.keydates{list-style:none;padding:0}
+.keydates li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.keydates li:first-child{border-top:0}
+.keydates .d{flex:0 0 150px;color:var(--muted)}
+.keydates li>span:last-child{flex:1 1 230px;min-width:0}
+body{overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;color:#fff;margin-right:6px;vertical-align:1px}
+.test,.prelim{background:var(--test)}.assign{background:var(--assign)}.quiz,.review{background:var(--teal)}
+.week{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:10px;margin:10px 0;padding:12px 16px}
+.week.now{border-left-color:var(--sand);box-shadow:0 0 0 3px var(--sand)}
+.week.past{opacity:.6}
+.week.break{background:#E8EEED;border-left-color:#9DB0AE}
+.week h3{font-size:17px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.week h3 small{font:400 15px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+.tagnow{background:var(--sand);color:var(--deep);border-radius:99px;padding:0 10px;font-size:13px;font-weight:700}
+.row{margin-top:6px}
+.lab{font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+.note{color:var(--muted);font-size:15.5px;margin-top:6px}
+.toggle{font:inherit;font-size:15px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:5px 14px;cursor:pointer;margin:6px 0}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:15px}
+@media print{header{background:none;color:#000;padding:0}header p{color:#000}body{background:#fff;font-size:11pt}.toggle{display:none}.week{break-inside:avoid}.week.past{opacity:1}.week.now{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>National 5 Physics: what is happening and when</h1>
+<p>Tests, homework and topics for 2026–27, for pupils and parents. Last updated 2 December 2026.</p></div></header>
+<main>
+<section class="card next" aria-live="polite" id="next"></section>
+<section class="card"><h2>Key dates</h2>
+<p class="note">Each date below is the week beginning (Monday). Your teacher will confirm the day in class.</p>
+<ul class="keydates" id="keydates"></ul></section>
+<section class="card"><h2>How you can help</h2><ul>
+<li>Check the next test date and start revising a week before.</li>
+<li>Ask to see the one-page summary sheet for the current topic (linked below each week).</li>
+<li>Homework is set in the week shown. Your teacher will give the hand-in day.</li></ul></section>
+<h2 style="margin-top:26px">Week by week</h2>
+<button class="toggle" id="past" type="button" aria-expanded="false">Show earlier weeks</button>
+<div id="weeks"></div>
+</main>
+<footer>Dates may change, for example because of weather, absence or school events. The SQA sets the date of the final exam: check the SQA timetable and the school will tell you. Term dates are from the Comhairle nan Eilean Siar calendar; please check them against the school calendar.</footer>
+<script>
+// ===== the data: edit here, or ask Claude to regenerate this page =====
+const WEEKS = [
+{
+"date": "2026-08-10",
+"kind": "week",
+"n": 1,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Pupils return on Thursday 13 August.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2026-08-17",
+"kind": "week",
+"n": 2,
+"topics": [
+"Speed and acceleration"
+],
+"learn": [
+"Use SI units, prefixes, scientific notation and significant figures",
+"Calculate average speed and describe how to measure it",
+"Measure instantaneous speed with a light gate",
+"Calculate acceleration and describe how to measure it"
+],
+"summaries": [
+[
+"Speed and velocity",
+"https://drive.google.com/file/d/1_9Yfh3UaR8CaBj5WCA-Q_5L6CDW5P9kL/view"
+],
+[
+"Speed and acceleration",
+"https://drive.google.com/file/d/1wdgu6RUVt4xj87cZQJP2BY1HKATId-KH/view"
+],
+[
+"2D displacement",
+"https://drive.google.com/file/d/1mcCFExwGFW1vGgJPXgEU8-RXdgDyJEbc/view"
+]
+],
+"events": [],
+"hw": [
+"Speed and acceleration recap"
+],
+"prac": "",
+"hwlinks": [
+[
+"Speed and acceleration",
+"https://drive.google.com/file/d/16Y_rujVQPxdU4Z9IGVZ1izzTvDmNtfRU/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-08-24",
+"kind": "week",
+"n": 3,
+"topics": [
+"Displacement and velocity"
+],
+"learn": [
+"Sort quantities into vectors and scalars",
+"Add vectors in one dimension",
+"Find displacement by scale diagram and by calculation",
+"Find velocity by scale diagram and by calculation"
+],
+"summaries": [
+[
+"Speed and velocity",
+"https://drive.google.com/file/d/1_9Yfh3UaR8CaBj5WCA-Q_5L6CDW5P9kL/view"
+],
+[
+"Speed and acceleration",
+"https://drive.google.com/file/d/1wdgu6RUVt4xj87cZQJP2BY1HKATId-KH/view"
+],
+[
+"2D displacement",
+"https://drive.google.com/file/d/1mcCFExwGFW1vGgJPXgEU8-RXdgDyJEbc/view"
+]
+],
+"events": [],
+"hw": [
+"Velocity and displacement"
+],
+"prac": "",
+"hwlinks": [
+[
+"Speed and velocity",
+"https://drive.google.com/file/d/1zJUH-R7qjEuycX0kO5_ekGdZEUsOyclv/view"
+],
+[
+"2D displacement",
+"https://drive.google.com/file/d/1Lofi9G5E58VoHv_yAMdqg-ldhnPMIBuh/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-08-31",
+"kind": "week",
+"n": 4,
+"topics": [
+"Velocity–time graphs",
+"Forces and Newton’s laws"
+],
+"learn": [
+"Draw and describe velocity–time graphs",
+"Find acceleration from the gradient",
+"Find displacement from the area under the graph",
+"Calculate weight and describe friction",
+"Explain constant velocity using balanced forces",
+"Use F = ma, including forces at right angles"
+],
+"summaries": [
+[
+"Velocity–time graphs",
+"https://drive.google.com/file/d/1KeLRfflS_bXswW3pJ5DJEeZjh8c2KVKs/view"
+],
+[
+"Forces",
+"https://drive.google.com/file/d/1Cuti8s_pgE8QbnlMDWDL0oKFWSWu_1if/view"
+]
+],
+"events": [],
+"hw": [
+"Newton’s laws"
+],
+"prac": "",
+"hwlinks": [
+[
+"Forces",
+"https://drive.google.com/file/d/1iuE8bcl-0Z429PPEA43ySZcGWz1Vpoq_/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-09-07",
+"kind": "week",
+"n": 5,
+"topics": [
+"Vertical motion",
+"Projectile practical"
+],
+"learn": [
+"Explain free fall and terminal velocity",
+"Explain motion using Newton’s third law",
+"Investigate range against horizontal velocity",
+"Explain the horizontal and vertical motion separately"
+],
+"summaries": [
+[
+"Forces",
+"https://drive.google.com/file/d/1Cuti8s_pgE8QbnlMDWDL0oKFWSWu_1if/view"
+],
+[
+"Projectiles",
+"https://drive.google.com/file/d/1-BJwYFznhAwqc_EIRYS4MfieoZBWbel-/view"
+],
+[
+"Projectiles and energy",
+"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "Projectile practical: range against horizontal velocity",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2026-09-14",
+"kind": "week",
+"n": 6,
+"topics": [
+"Projectile calculations",
+"Work, kinetic and potential energy"
+],
+"learn": [
+"Solve horizontal launch problems using motion graphs",
+"Explain satellite orbits as projectile motion",
+"Calculate work done",
+"Calculate gravitational potential energy",
+"Calculate kinetic energy"
+],
+"summaries": [
+[
+"Projectiles",
+"https://drive.google.com/file/d/1-BJwYFznhAwqc_EIRYS4MfieoZBWbel-/view"
+],
+[
+"Projectiles and energy",
+"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
+],
+[
+"Energy",
+"https://drive.google.com/file/d/134-aQZQNSfpTlwo3dyz1O8px3-Ws7eIU/view"
+]
+],
+"events": [],
+"hw": [
+"Projectiles"
+],
+"prac": "",
+"hwlinks": [
+[
+"Projectiles",
+"https://drive.google.com/file/d/1uD_ZIWrTyKCzWN4fFjgAcG2uHZUK2ZGt/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-09-21",
+"kind": "week",
+"n": 7,
+"topics": [
+"Conservation of energy"
+],
+"learn": [
+"Explain energy transfers",
+"Solve conservation of energy problems"
+],
+"summaries": [
+[
+"Energy",
+"https://drive.google.com/file/d/134-aQZQNSfpTlwo3dyz1O8px3-Ws7eIU/view"
+],
+[
+"Projectiles and energy",
+"https://drive.google.com/file/d/1rbPV2WFvXXYAnjUr1iSUUmVIK-vLoUKB/view"
+]
+],
+"events": [
+[
+"test",
+"Dynamics test"
+]
+],
+"hw": [
+"Energy"
+],
+"prac": "",
+"hwlinks": [
+[
+"Energy",
+"https://drive.google.com/file/d/16OUW_JYvdh7jylEsMfqamuWdbUc1o1zR/view"
+]
+],
+"lo": [
+[
+"Learning outcomes with past paper questions (Dynamics sections)",
+"https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
+]
+]
+},
+{
+"date": "2026-09-28",
+"kind": "week",
+"n": 8,
+"topics": [
+"Current and charge"
+],
+"learn": [
+"Define electric current",
+"Use Q = It"
+],
+"summaries": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
+],
+[
+"Charge carriers and circuit rules",
+"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
+]
+],
+"events": [],
+"hw": [
+"Current and charge"
+],
+"prac": "",
+"hwlinks": [
+[
+"Charge carriers",
+"https://drive.google.com/file/d/1Kb8OpVxWUb16rVL-xUoe4vvbwm0jHcTi/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-10-05",
+"kind": "week",
+"n": 9,
+"topics": [
+"Electric fields and potential difference"
+],
+"learn": [
+"Sketch the paths of charged particles in electric fields",
+"Explain what the voltage of a supply measures"
+],
+"summaries": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
+],
+[
+"Charge carriers and circuit rules",
+"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
+]
+],
+"events": [],
+"hw": [
+"Ohm’s law"
+],
+"prac": "Practical: current and resistance of a circuit",
+"hwlinks": [
+[
+"Ohm’s law",
+"https://drive.google.com/file/d/1qmCleDvJ95X8wKX5fOYduwzKG6vUszqn/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-10-12",
+"kind": "break",
+"title": "October break",
+"note": "School closed."
+},
+{
+"date": "2026-10-19",
+"kind": "week",
+"n": 10,
+"topics": [
+"Current: a.c. and d.c."
+],
+"learn": [
+"Describe the difference between a.c. and d.c.",
+"Identify a source from an oscilloscope trace"
+],
+"summaries": [
+[
+"Electrical charge carriers",
+"https://drive.google.com/file/d/1-miSIAV4rJf4Fb7fJyco-hRrgMTijgpg/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "October break ends: pupils return on Thursday 22 October.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2026-10-26",
+"kind": "week",
+"n": 11,
+"topics": [
+"Circuit rules, resistance and Ohm’s law"
+],
+"learn": [
+"Measure current, voltage and resistance with meters",
+"Apply the series and parallel circuit rules",
+"Calculate total resistance",
+"Carry out the Ohm’s law experiment",
+"Use V = IR and find R from a V–I graph"
+],
+"summaries": [
+[
+"Series and parallel circuits",
+"https://drive.google.com/file/d/15TjFqigwJdVM-L6OlSv9Yn-J0DcJmcaS/view"
+],
+[
+"Ohm’s law",
+"https://drive.google.com/file/d/1nJnf-NTjNh-feQzVJPPoCnqQ6MQcYtQF/view"
+],
+[
+"Charge carriers and circuit rules",
+"https://drive.google.com/file/d/1WQLWhzJ-W-fSWwUWfN5UOXJNtP6QkaNa/view"
+],
+[
+"Ohm’s law and potential dividers",
+"https://drive.google.com/file/d/1ozPvskt99-E2Xbr6ku4z2k7qUJel_JVS/view"
+]
+],
+"events": [],
+"hw": [
+"Mixed electricity"
+],
+"prac": "Ohm’s law practical",
+"hwlinks": [
+[
+"Mixed electricity 1",
+"https://drive.google.com/file/d/19yWTBTEFZiwWEp-oHvcKWVmmbWSzj2nH/view"
+],
+[
+"Mixed electricity 2",
+"https://drive.google.com/file/d/1qde-fApkg8Y4FJwPXC63eUXiTUcpmfhW/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-11-02",
+"kind": "week",
+"n": 12,
+"topics": [
+"Potential dividers and switching circuits"
+],
+"learn": [
+"Calculate voltages in a potential divider",
+"Identify circuit symbols and say what each component does",
+"Explain LED and transistor circuits",
+"Explain how a transistor switching circuit works"
+],
+"summaries": [
+[
+"Potential dividers and transistors",
+"https://drive.google.com/file/d/1UYQf8qFqDj-noV_4OdeVFPBRpk6GAMUs/view"
+],
+[
+"Ohm’s law and potential dividers",
+"https://drive.google.com/file/d/1ozPvskt99-E2Xbr6ku4z2k7qUJel_JVS/view"
+]
+],
+"events": [
+[
+"quiz",
+"Key knowledge quiz"
+]
+],
+"hw": [
+"Resistance and transistors"
+],
+"prac": "",
+"hwlinks": [
+[
+"Potential dividers and transistors",
+"https://drive.google.com/file/d/1Sx3uW_J-D7Jml2wOn8GF14oTLn3yKcRg/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-11-09",
+"kind": "week",
+"n": 13,
+"topics": [
+"Electrical power and fuses"
+],
+"learn": [
+"Use P = E/t",
+"Use P = IV, P = I²R and P = V²/R",
+"Choose the correct fuse"
+],
+"summaries": [
+[
+"Electrical power",
+"https://drive.google.com/file/d/11P9PTpxU7wgAV_crRgHhSPAC9rYkqleT/view"
+]
+],
+"events": [
+[
+"test",
+"Electricity test"
+]
+],
+"hw": [
+"Gas law questions"
+],
+"prac": "Practical: pressure against volume",
+"hwlinks": [
+[
+"Gas laws",
+"https://drive.google.com/file/d/1kGnRxDpAUlOufAOOPvUNjmraxMqpafIY/view"
+]
+],
+"lo": [
+[
+"Learning outcomes with past paper questions (Electricity sections)",
+"https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
+]
+]
+},
+{
+"date": "2026-11-16",
+"kind": "week",
+"n": 14,
+"topics": [
+"Gas laws and the kinetic model"
+],
+"learn": [
+"Use p = F/A",
+"Convert between kelvin and degrees Celsius",
+"Investigate and use the three gas laws",
+"Explain each gas law using the kinetic model"
+],
+"summaries": [
+[
+"Gas laws and the kinetic model",
+"https://drive.google.com/file/d/1AHRs6yzMI5uW276rx6RHrMY-KWQsCBdv/view"
+]
+],
+"events": [],
+"hw": [
+"Specific heat capacity"
+],
+"prac": "",
+"hwlinks": [
+[
+"Specific heat capacity",
+"https://drive.google.com/file/d/1uXoRqWXEn-m2p7uNJqMP7LthPWOHvVSU/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-11-23",
+"kind": "week",
+"n": 15,
+"topics": [
+"Heating and changes of state"
+],
+"learn": [
+"Use Eh = cmΔT",
+"Use conservation of energy in heating problems",
+"Use Eh = ml for fusion and vaporisation",
+"Solve mixed heating problems"
+],
+"summaries": [
+[
+"Specific heat capacity",
+"https://drive.google.com/file/d/1fQ9C8qcthy89CyJrkngXZbL9Di7VQJYT/view"
+],
+[
+"Specific latent heat",
+"https://drive.google.com/file/d/1hKcjmXP2fUbBOPmsApNBuOkqtS2lqeTY/view"
+]
+],
+"events": [
+[
+"test",
+"Properties of Matter test"
+]
+],
+"hw": [],
+"prac": "",
+"note": "Mid-term holiday Friday 27 and Monday 30 November.",
+"hwlinks": [],
+"lo": [
+[
+"Learning outcomes with past paper questions (Properties of Matter sections)",
+"https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
+]
+]
+},
+{
+"date": "2026-11-30",
+"kind": "week",
+"n": 16,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"review",
+"Test review"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2026-12-07",
+"kind": "week",
+"n": 17,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"prelim",
+"Prelim exams (physics paper date to be confirmed)"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": [
+[
+"Prelim learning outcomes with past paper questions",
+"https://drive.google.com/file/d/1UX2lyKeG_O-xxSyoeQZyE7Ukz4uFpcWD/view"
+]
+]
+},
+{
+"date": "2026-12-14",
+"kind": "week",
+"n": 18,
+"topics": [
+"Nuclear radiation and dosimetry"
+],
+"learn": [
+"Describe alpha, beta and gamma radiation",
+"Explain ionisation and absorption",
+"Calculate absorbed dose, equivalent dose and dose rate",
+"Compare doses and recall the safety limits",
+"Describe uses of nuclear radiation"
+],
+"summaries": [
+[
+"Nuclear radiation and dosimetry",
+"https://drive.google.com/file/d/1tlf4rTWeLIKsWH9SPCqekypMLD64cL4y/view"
+]
+],
+"events": [
+[
+"review",
+"Prelim review"
+]
+],
+"hw": [
+"Radiation 1"
+],
+"prac": "",
+"hwlinks": [
+[
+"Radiation 1",
+"https://drive.google.com/file/d/1684hqSRO5couXQRvTj1kbinp7naKeCkt/view"
+]
+],
+"lo": []
+},
+{
+"date": "2026-12-21",
+"kind": "week",
+"n": 19,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Term ends on Tuesday 22 December.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2026-12-28",
+"kind": "break",
+"title": "Christmas holidays",
+"note": "School closed until Tuesday 5 January."
+},
+{
+"date": "2027-01-04",
+"kind": "week",
+"n": 20,
+"topics": [
+"Wave properties and diffraction"
+],
+"learn": [
+"Describe transverse and longitudinal waves",
+"Measure wave quantities from diagrams",
+"Use the wave equations",
+"Draw and compare diffraction patterns"
+],
+"summaries": [
+[
+"Wave parameters and behaviours",
+"https://drive.google.com/file/d/1JYWTEktoNgxZF2ajCfWVXLVFfh8VgxZ8/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Pupils return on Tuesday 5 January.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-01-11",
+"kind": "week",
+"n": 21,
+"topics": [
+"Electromagnetic spectrum and refraction"
+],
+"learn": [
+"Put the bands of the spectrum in order",
+"Give a source, detector and use for each band",
+"Describe refraction",
+"Label ray diagrams"
+],
+"summaries": [
+[
+"Electromagnetic spectrum",
+"https://drive.google.com/file/d/1To_-jxNGUyPzVp-2Jkvp977W6AMs-ZJN/view"
+],
+[
+"Refraction of light",
+"https://drive.google.com/file/d/1oVZ6TDQ_H2KmE5m7rXKbcEMc25xrTbBA/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-01-18",
+"kind": "week",
+"n": 22,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"test",
+"Waves test"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-01-25",
+"kind": "week",
+"n": 23,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"assign",
+"Practice assignment"
+]
+],
+"hw": [
+"Assignment preparation"
+],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-02-01",
+"kind": "week",
+"n": 24,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"assign",
+"Assignment: research"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-02-08",
+"kind": "week",
+"n": 25,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"assign",
+"Assignment: report written in class"
+]
+],
+"hw": [],
+"prac": "",
+"note": "Mid-term holiday starts Friday 12 February.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-02-15",
+"kind": "week",
+"n": 26,
+"topics": [
+"Activity and background radiation"
+],
+"learn": [
+"Use A = N/t",
+"Name sources of background radiation"
+],
+"summaries": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Mid-term holiday until Wednesday 17 February; pupils return on Thursday 18 February.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-02-22",
+"kind": "week",
+"n": 27,
+"topics": [
+"Half-life"
+],
+"learn": [
+"Find half-life from graphs and numbers",
+"Describe an experiment to measure half-life"
+],
+"summaries": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
+]
+],
+"events": [],
+"hw": [
+"Radiation 2"
+],
+"prac": "",
+"hwlinks": [
+[
+"Radiation 2",
+"https://drive.google.com/file/d/1onlG0jEtnqlMAhnsHFe7V68SD4H1Ov6d/view"
+]
+],
+"lo": []
+},
+{
+"date": "2027-03-01",
+"kind": "week",
+"n": 28,
+"topics": [
+"Fission and fusion"
+],
+"learn": [
+"Describe fission and chain reactions",
+"Describe fusion and plasma containment"
+],
+"summaries": [
+[
+"Half-life, fission and fusion",
+"https://drive.google.com/file/d/1kUYiflEqeztFdPhFFQhfPx7LEtCdkZ1y/view"
+]
+],
+"events": [
+[
+"test",
+"Radiation test"
+]
+],
+"hw": [
+"Space"
+],
+"prac": "",
+"hwlinks": [
+[
+"Space",
+"https://drive.google.com/file/d/1EYlL11-CxG8phyNb39BDp888ADvoiMWY/view"
+]
+],
+"lo": []
+},
+{
+"date": "2027-03-08",
+"kind": "week",
+"n": 29,
+"topics": [
+"Space and satellites",
+"Cosmology and spectra"
+],
+"learn": [
+"Use the space terms correctly",
+"Describe uses of satellites",
+"Compare satellite orbits and periods",
+"Convert light years to metres",
+"Describe the Big Bang theory and the age of the universe",
+"Explain how the electromagnetic spectrum is used in astronomy",
+"Identify elements from line spectra"
+],
+"summaries": [
+[
+"Space exploration",
+"https://drive.google.com/file/d/14veg9EGKK96J8MtCIQRKcESG0J_LDDNz/view"
+],
+[
+"Cosmology",
+"https://drive.google.com/file/d/1nj9xVVvCXWz4Km-sR9hyqd2aoKfB6cyj/view"
+]
+],
+"events": [],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-03-15",
+"kind": "week",
+"n": 30,
+"topics": [
+"Space travel and rockets"
+],
+"learn": [
+"Describe the challenges and risks of space travel",
+"Apply Newton’s laws to rockets",
+"Use W = mg on other planets"
+],
+"summaries": [
+[
+"Space exploration",
+"https://drive.google.com/file/d/14veg9EGKK96J8MtCIQRKcESG0J_LDDNz/view"
+]
+],
+"events": [
+[
+"test",
+"Space test"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-03-22",
+"kind": "week",
+"n": 31,
+"topics": [
+"Revision"
+],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Last day before Easter is Thursday 25 March.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-03-29",
+"kind": "break",
+"title": "Easter holidays",
+"note": "School closed."
+},
+{
+"date": "2027-04-05",
+"kind": "break",
+"title": "Easter holidays",
+"note": "School closed until Monday 12 April."
+},
+{
+"date": "2027-04-12",
+"kind": "week",
+"n": 32,
+"topics": [],
+"learn": [],
+"summaries": [],
+"events": [
+[
+"prelim",
+"Supplementary prelim"
+]
+],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-04-19",
+"kind": "week",
+"n": 33,
+"topics": [
+"Revision"
+],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-04-26",
+"kind": "week",
+"n": 34,
+"topics": [
+"Revision"
+],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "May break starts Friday 30 April.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-05-03",
+"kind": "week",
+"n": 35,
+"topics": [
+"Revision"
+],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"note": "Pupils return on Wednesday 5 May.",
+"hwlinks": [],
+"lo": []
+},
+{
+"date": "2027-05-10",
+"kind": "week",
+"n": 36,
+"topics": [
+"Revision"
+],
+"learn": [],
+"summaries": [],
+"events": [],
+"hw": [],
+"prac": "",
+"hwlinks": [],
+"lo": []
+}
+];
+// ===== display code =====
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TYPE = {test:"Test", prelim:"Prelim", assign:"Assignment", quiz:"Quiz", review:"Review"};
+const fmt = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", o || {day:"numeric", month:"long"});
+const today = new Date(), iso = d => d.toISOString().slice(0, 10);
+const t = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7);          // Monday of this week
+const thisMon = iso(t);
+const evs = WEEKS.flatMap(w => (w.events || []).map(e => ({date: w.date, type: e[0], text: e[1]})));
+const upcoming = evs.filter(e => e.date >= thisMon && e.type !== "review");
+const nx = upcoming[0];
+let nextHTML = "<h2>Coming up</h2>";
+if (nx) {
+  const weeks = Math.round((new Date(nx.date) - new Date(thisMon)) / 6048e5);
+  nextHTML += `<p class="big">${esc(nx.text)}</p><p>Week beginning ${fmt(nx.date, {weekday:"long", day:"numeric", month:"long"})} ${weeks <= 0 ? "(this week)" : weeks === 1 ? "(next week)" : "(in " + weeks + " weeks)"}</p>`;
+  const more = upcoming.slice(1, 3);
+  if (more.length) nextHTML += "<p class='note'>After that: " + more.map(e => esc(e.text) + ", week of " + fmt(e.date)).join("; ") + ".</p>";
+} else nextHTML += "<p>No more dates are listed. Check with your teacher.</p>";
+document.getElementById("next").innerHTML = nextHTML;
+document.getElementById("keydates").innerHTML = evs.map(e =>
+  `<li class="${e.date < thisMon ? "done" : ""}" ${e.date < thisMon ? 'style="opacity:.6"' : ""}><span class="d">Week of ${fmt(e.date)}</span><span><span class="pill ${e.type}">${TYPE[e.type]}</span>${esc(e.text)}</span></li>`).join("");
+document.getElementById("weeks").innerHTML = WEEKS.map(w => {
+  const past = w.date < thisMon, now = w.date === thisMon;
+  const cls = ["week", w.kind === "break" ? "break" : "", past ? "past" : "", now ? "now" : ""].join(" ");
+  if (w.kind === "break") return `<section class="${cls}" ${past ? "data-past" : ""}><h3>${esc(w.title)} <small>week of ${fmt(w.date)}</small></h3><p class="note">${esc(w.note)}</p></section>`;
+  const topics = (w.topics || []).join("; ") || "No new topic";
+  const ev = (w.events || []).map(e => `<span class="pill ${e[0]}">${TYPE[e[0]]}</span>${esc(e[1])}`).join("<br>");
+  const learn = (w.learn || []).length ? `<div class="row"><span class="lab">We will cover</span><ul>${w.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const lk = (arr) => arr.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ");
+  const hw = (w.hw || []).length ? `<div class="row"><span class="lab">Homework set</span> ${w.hw.map(esc).join(", ")}${(w.hwlinks || []).length ? "<br>Question sheets: " + lk(w.hwlinks) : ""}</div>` : "";
+  const lo = (w.lo || []).length ? `<div class="row"><span class="lab">What is assessed</span> ${lk(w.lo)}</div>` : "";
+  const sum = (w.summaries || []).length ? `<div class="row"><span class="lab">Summary sheets</span> ${w.summaries.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div>` : "";
+  return `<section class="${cls}" ${past ? "data-past" : ""}><h3>${now ? '<span class="tagnow">This week</span>' : ""}Week of ${fmt(w.date)} <small>${esc(topics)}</small></h3>
+    ${ev ? `<div class="row">${ev}</div>` : ""}${lo}${w.prac ? `<div class="row"><span class="lab">Practical</span> ${esc(w.prac)}</div>` : ""}${hw}${learn}${sum}${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}</section>`;
+}).join("");
+const btn = document.getElementById("past");
+function setPast(show) { document.querySelectorAll("[data-past]").forEach(e => e.hidden = !show); btn.textContent = show ? "Hide earlier weeks" : "Show earlier weeks"; btn.setAttribute("aria-expanded", show); }
+btn.addEventListener("click", () => setPast(btn.getAttribute("aria-expanded") !== "true"));
+setPast(false);
+addEventListener("beforeprint", () => setPast(true));
+</script>
+</body>
+</html>
