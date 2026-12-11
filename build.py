@@ -2,7 +2,7 @@
 """Builds the physics course guide (same idea as mymathscourse.github.io).
 Edit LINKS / LEVELS, run `python3 build.py`, publish this folder (e.g. GitHub Pages).
 Course Details pages (timeline.html) are the pupil/parent guides copied from each level's Course hub."""
-import os, shutil, html
+import json, os, shutil, html
 here = os.path.dirname(os.path.abspath(__file__))
 P = os.path.dirname(here)
 
@@ -62,6 +62,40 @@ def write(rel, s):
     p = os.path.join(here, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
+HWL = json.load(open(os.path.join(here, "homework_links.json"), encoding="utf-8")) if os.path.exists(os.path.join(here, "homework_links.json")) else {}
+HW_BTN_CSS = (".hwbtn{display:flex;gap:12px;align-items:center;background:var(--deep);color:#fff;text-decoration:none;border-radius:12px;"
+              "padding:14px 18px;margin:14px 0;border:2px solid var(--deep)}.hwbtn:hover{background:var(--teal);border-color:var(--teal)}"
+              ".hwbtn .ic{font-size:26px}.hwbtn b{font:700 19px Lexend,sans-serif;display:block}.hwbtn small{color:#CFE0E2;font-size:15px}"
+              ".hwbtn .go{margin-left:auto;font-size:24px}")
+def add_homework_button(h, key):
+    """A button at the top of a timeline page that opens the separate Homework page (homework.html) for that course."""
+    if not HWL.get(key): return h
+    assert "<main>" in h and "</style>" in h
+    btn = ('<a class="hwbtn" href="homework.html"><span class="ic" aria-hidden="true">📝</span>'
+           '<span><b>Homework</b><small>Question sheets and solutions, by unit</small></span><span class="go" aria-hidden="true">→</span></a>\n')
+    h = h.replace("</style>", HW_BTN_CSS + "</style>", 1)
+    return h.replace("<main>", "<main>\n" + btn, 1)
+
+HW_PAGE_CSS = (".hwrow{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);"
+               "border-radius:12px;padding:10px 16px;margin:8px 0}.hwrow b{font:700 17px Lexend,sans-serif;color:var(--deep)}"
+               ".hwrow .acts{display:flex;gap:8px;flex-wrap:wrap}.hwrow a,.hwrow .na{display:inline-block;border-radius:99px;padding:4px 14px;font-size:16px;font-weight:700;text-decoration:none}"
+               ".hwrow a.q{background:var(--teal);color:#fff}.hwrow a.q:hover{background:var(--deep)}"
+               ".hwrow a.s{background:#fff;color:var(--teal);border:2px solid var(--teal)}.hwrow a.s:hover{background:#E8F1F2}"
+               ".hwrow .na{color:var(--muted);font-weight:400;border:1px dashed var(--line)}")
+def homework_page(key, title, units, back=("timeline.html","Course Details")):
+    esc = html.escape
+    body = (f'<a class="back" href="{back[0]}">← {back[1]}</a><h1>Homework</h1>'
+            f'<p class="lead">{esc(title)}: question sheets and solutions, by unit. Open the question sheet to do or print the homework, and check your work against the solutions afterwards. </p>')
+    for u in units:
+        body += f'<h2>{esc(u["unit"])}</h2>'
+        for i in u["items"]:
+            sol = (f'<a class="s" href="{esc(i["solutions"])}" target="_blank" rel="noopener">Solutions</a>' if i.get("solutions")
+                   else '<span class="na">Solutions not available yet</span>')
+            qs = (f'<a class="q" href="{esc(i["url"])}" target="_blank" rel="noopener">Question sheet</a>' if i.get("url")
+                  else '<span class="na">Question sheet: ask your teacher</span>')
+            body += f'<div class="hwrow"><b>{esc(i["title"])}</b><span class="acts">{qs}{sol}</span></div>'
+    return page(f"Homework – {title}", body, "../", f'<span>/</span><a href="index.html">{esc(title)}</a><span>/</span><span>Homework</span>').replace("</style>", HW_PAGE_CSS + "</style>", 1)
+
 # home
 groups = {}
 for k,t,b,g,*_ in LEVELS: groups.setdefault(g, []).append(card(f"{k}/index.html", t, b))
@@ -75,10 +109,18 @@ for k,t,b,g,kw,course,guide in LEVELS:
     practice = card("practice.html", "Practise", "Choose the app or a type of written question to practise", "✏️")
     if guide:
         shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")) if os.path.isdir(os.path.join(here,k)) else (os.makedirs(os.path.join(here,k)), shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")))
+        tp = os.path.join(here, k, "timeline.html")
+        _t = open(tp, encoding="utf-8").read()
+        open(tp, "w", encoding="utf-8").write(add_homework_button(_t, k))
         tl = card("timeline.html", "Course Details", "What we are learning each week, tests and key dates", "🗓️")
     else:
         tl = soon("Course Details", "Coming soon", "🗓️")
-    body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{tl}</ul>'
+    if HWL.get(k):
+        write(f"{k}/homework.html", homework_page(k, t, HWL[k], ("timeline.html","Course Details") if guide else ("index.html", t)))
+        hw = card("homework.html", "Homework", "Question sheets and solutions, by unit", "📝")
+    else:
+        hw = soon("Homework", "Coming soon", "📝")
+    body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{hw}{tl}</ul>'
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
     for folder, src, ttl, blurb, icon in TRAINERS:
