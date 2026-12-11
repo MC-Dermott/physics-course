@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 P = os.path.dirname(here)
 
 APP_URL = "https://qsphysics.streamlit.app"          # N5physics app (Streamlit)
-TRAINER = "explain/index.html"                     # copy of Higher/Explain trainer/index.html (takes ?course=)
+TRAINER = "explain/index.html"                     # copy of Higher/Explain trainer/explain.html (takes ?course=)
 
 LEVELS = [  # key, title, blurb, group, kwantum hash, trainer course, guide file (or None)
  ("s3","S3 Physics","Dynamics, waves and electricity","BGE","science",None,None),
@@ -80,5 +80,5 @@ for k,t,b,g,kw,course,guide in LEVELS:
     write(f"{k}/practice.html", page(f"Practise – {t}", body, "../", crumb))
 
 os.makedirs(os.path.join(here,"explain"), exist_ok=True)
-shutil.copy(os.path.join(P,"Higher/Explain trainer/index.html"), os.path.join(here,"explain","index.html"))
+shutil.copy(os.path.join(P,"Higher/Explain trainer/explain.html"), os.path.join(here,"explain","index.html"))
 print("built")
