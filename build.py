@@ -8,6 +8,13 @@ P = os.path.dirname(here)
 
 APP_URL = "https://qsphysics.streamlit.app"          # N5physics app (Streamlit)
 TRAINER = "explain/index.html"                     # copy of Higher/Explain trainer/explain.html (takes ?course=)
+# Each trainer page is copied from Higher/Explain trainer/<src> to <folder>/index.html (all take ?course=)
+TRAINERS = [  # folder, source file, card title, card blurb, icon
+ ("explain","explain.html","Explain questions","Explain and justify questions, with marking points to tick off","💬"),
+ ("openended","openended.html","Open-ended questions","3-mark ‘comment’ questions: plan, write, then judge your own answer","📝"),
+ ("flashcards","flashcards.html","Key principle flashcards","Learn the key ideas and terms that answers are built from","🗂️"),
+]
+SITE = "https://mc-dermott.github.io/explain-trainer/"
 
 LEVELS = [  # key, title, blurb, group, kwantum hash, trainer course, guide file (or None)
  ("s3","S3 Physics","Dynamics, waves and electricity","BGE","science",None,None),
@@ -65,7 +72,7 @@ write("index.html", page("Physics course guide", body, "", ""))
 for k,t,b,g,kw,course,guide in LEVELS:
     crumb = f'<span>/</span><span>{t}</span>'
     learn = card(KW+kw, "Learn", "Lessons, notes and simulations on Kwantum", "📖", True)
-    practice = card("practice.html", "Practise", "Question practice in the app and the explanation trainer", "✏️")
+    practice = card("practice.html", "Practise", "Choose the app or a type of written question to practise", "✏️")
     if guide:
         shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")) if os.path.isdir(os.path.join(here,k)) else (os.makedirs(os.path.join(here,k)), shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")))
         tl = card("timeline.html", "Course Details", "What we are learning each week, tests and key dates", "🗓️")
@@ -74,11 +81,27 @@ for k,t,b,g,kw,course,guide in LEVELS:
     body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{tl}</ul>'
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
-    if course: items += card(f"../{TRAINER}?course={course}", "Explanation trainer", "Practise writing ‘explain’ answers and self-mark them", "💬")
-    else: items += soon("Explanation trainer", "Not available for this level yet", "💬")
+    for folder, src, ttl, blurb, icon in TRAINERS:
+        if course: items += card(f"../{folder}/index.html?course={course}", ttl, blurb, icon)
+        else: items += soon(ttl, "Not available for this level yet", icon)
     body = f'<a class="back" href="index.html">← {t}</a><h1>Practise</h1><p class="lead">{t}</p><ul class="list grid3">{items}</ul>'
     write(f"{k}/practice.html", page(f"Practise – {t}", body, "../", crumb))
 
-os.makedirs(os.path.join(here,"explain"), exist_ok=True)
-shutil.copy(os.path.join(P,"Higher/Explain trainer/explain.html"), os.path.join(here,"explain","index.html"))
+def localise(h):
+    """Point a trainer copy's links at the other copies on this site, and 'All trainers' back to the course's Practise screen."""
+    for folder, src, *_ in TRAINERS:
+        h = h.replace(SITE + src, f"../{folder}/index.html")
+    h = h.replace("'" + SITE + "index.html?course='+k", "'../'+k+'/practice.html'")      # JS-built link
+    h = h.replace('"' + SITE + "index.html?course='+k+'\"", '"../\'+k+\'/practice.html"')  # link inside a JS template string
+    h = h.replace(SITE + "index.html", "../index.html")                                  # static fallback
+    h = h.replace("⌂ All trainers", "← Practise")
+    # static header links have no course in them: send them to the practice page of the course last used
+    fix = ("<script>(function(){var c=new URLSearchParams(location.search).get('course');try{c=c||localStorage.getItem('explainTrainer.course')}catch(e){}"
+           "if(!/^(n5|higher|ah)$/.test(c||''))return;document.querySelectorAll('a[href=\"../index.html\"]').forEach(function(a){a.href='../'+c+'/practice.html'})})()</script>")
+    return h.replace("</body>", fix + "</body>")
+
+for folder, src, *_ in TRAINERS:
+    os.makedirs(os.path.join(here, folder), exist_ok=True)
+    h = open(os.path.join(P, "Higher/Explain trainer", src), encoding="utf-8").read()
+    open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(localise(h))
 print("built")
