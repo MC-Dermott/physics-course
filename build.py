@@ -23,6 +23,8 @@ LEVELS = [  # key, title, blurb, group, kwantum hash, trainer course, guide file
  ("ah","Advanced Higher Physics","Rotational motion and astrophysics, quanta and waves","Senior phase","physics-ah","ah",None),
 ]
 KW = "https://kwantum.uk/#"
+# S3 has its own revision site in place of Kwantum (source: ~/Documents/Projects/Physics/s3-physics-site)
+S3_SITE = "https://mc-dermott.github.io/s3-physics-revision/"
 
 CSS = """:root{--teal:#1C6670;--deep:#0E3A42;--sand:#F3C64F;--bg:#F3F6F5;--ink:#14282C;--muted:#4C6367;--line:#D5E0DE}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
@@ -106,6 +108,8 @@ write("index.html", page("Physics course guide", body, "", ""))
 for k,t,b,g,kw,course,guide in LEVELS:
     crumb = f'<span>/</span><span>{t}</span>'
     learn = card(KW+kw, "Learn", "Lessons, notes and simulations on Kwantum", "📖", True)
+    if k == "s3":
+        learn = card(S3_SITE, "Learn", "Lessons, simulations, practice questions and tests", "📖", True)
     practice = card("practice.html", "Practise", "Choose the app or a type of written question to practise", "✏️")
     if guide:
         shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")) if os.path.isdir(os.path.join(here,k)) else (os.makedirs(os.path.join(here,k)), shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")))
