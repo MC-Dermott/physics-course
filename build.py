@@ -128,7 +128,8 @@ for k,t,b,g,kw,course,guide in LEVELS:
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
     for folder, src, ttl, blurb, icon in TRAINERS:
-        if course: items += card(f"../{folder}/index.html?course={course}", ttl, blurb, icon)
+        if k == "s3" and folder == "explain": items += card(S3_SITE + "explain.html", ttl, blurb, icon, True)
+        elif course: items += card(f"../{folder}/index.html?course={course}", ttl, blurb, icon)
         else: items += soon(ttl, "Not available for this level yet", icon)
     body = f'<a class="back" href="index.html">← {t}</a><h1>Practise</h1><p class="lead">{t}</p><ul class="list grid3">{items}</ul>'
     write(f"{k}/practice.html", page(f"Practise – {t}", body, "../", crumb))
