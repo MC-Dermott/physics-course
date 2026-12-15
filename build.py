@@ -17,7 +17,7 @@ TRAINERS = [  # folder, source file, card title, card blurb, icon
 SITE = "https://mc-dermott.github.io/explain-trainer/"
 
 LEVELS = [  # key, title, blurb, group, kwantum hash, trainer course, guide file (or None)
- ("s3","S3 Physics","Dynamics, waves and electricity","BGE","science",None,None),
+ ("s3","S3 Physics","Dynamics, waves and electricity","BGE","science",None,"S3/Course hub/Parent and pupil guide - S3 Physics.html"),
  ("n5","National 5 Physics","Dynamics, electricity, properties of matter, waves, radiation and space","Senior phase","physics-n5","n5","N5/Course hub/Parent and pupil guide - National 5 Physics.html"),
  ("higher","Higher Physics","Our dynamic universe, particles and waves, electricity","Senior phase","physics-higher","higher","Higher/Course hub/Parent and pupil guide - Higher Physics.html"),
  ("ah","Advanced Higher Physics","Rotational motion and astrophysics, quanta and waves","Senior phase","physics-ah","ah",None),

@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Physics: dates for pupils and parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1C6670;--deep:#0E3A42;--sand:#F3C64F;--bg:#F3F6F5;--card:#fff;--ink:#14282C;--muted:#4C6367;--line:#D5E0DE;--test:#B3402A;--assign:#6B4FA0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Lexend",system-ui,sans-serif;line-height:1.25;margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:26px 16px 22px}
+.in{max-width:900px;margin:0 auto}
+header p{margin:6px 0 0;color:#CFE0E2}
+main{max-width:900px;margin:0 auto;padding:16px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.card h2{font-size:20px;margin-bottom:8px}
+.next{border-left:6px solid var(--sand)}
+.next .big{font:700 22px/1.3 "Lexend",sans-serif}
+ul{margin:6px 0 0;padding-left:20px}
+.keydates{list-style:none;padding:0}
+.keydates li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.keydates li:first-child{border-top:0}
+.keydates .d{flex:0 0 150px;color:var(--muted)}
+.keydates li>span:last-child{flex:1 1 230px;min-width:0}
+body{overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;color:#fff;margin-right:6px;vertical-align:1px}
+.test,.prelim{background:var(--test)}.assign{background:var(--assign)}.quiz,.review{background:var(--teal)}
+.week{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:10px;margin:10px 0;padding:12px 16px}
+.week.now{border-left-color:var(--sand);box-shadow:0 0 0 3px var(--sand)}
+.week.past{opacity:.6}
+.week.break{background:#E8EEED;border-left-color:#9DB0AE}
+.week h3{font-size:17px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.week h3 small{font:400 15px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+.tagnow{background:var(--sand);color:var(--deep);border-radius:99px;padding:0 10px;font-size:13px;font-weight:700}
+.row{margin-top:6px}
+.lab{font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+.note{color:var(--muted);font-size:15.5px;margin-top:6px}
+.toggle{font:inherit;font-size:15px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:5px 14px;cursor:pointer;margin:6px 0}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:15px}
+@media print{header{background:none;color:#000;padding:0}header p{color:#000}body{background:#fff;font-size:11pt}.toggle{display:none}.week{break-inside:avoid}.week.past{opacity:1}.week.now{box-shadow:none}}
+.hwbtn{display:flex;gap:12px;align-items:center;background:var(--deep);color:#fff;text-decoration:none;border-radius:12px;padding:14px 18px;margin:14px 0;border:2px solid var(--deep)}.hwbtn:hover{background:var(--teal);border-color:var(--teal)}.hwbtn .ic{font-size:26px}.hwbtn b{font:700 19px Lexend,sans-serif;display:block}.hwbtn small{color:#CFE0E2;font-size:15px}.hwbtn .go{margin-left:auto;font-size:24px}</style>
+</head>
+<body>
+<header><div class="in"><h1>S3 Physics: what is happening and when</h1>
+<p>Tests, homework and topics for 2026–27, for pupils and parents. Last updated 14 December 2026.</p></div></header>
+<main>
+<a class="hwbtn" href="homework.html"><span class="ic" aria-hidden="true">📝</span><span><b>Homework</b><small>Question sheets and solutions, by unit</small></span><span class="go" aria-hidden="true">→</span></a>
+
+<section class="card next" aria-live="polite" id="next"></section>
+<section class="card"><h2>Key dates</h2>
+<p class="note">Each date below is the week beginning (Monday). Your teacher will confirm the day in class.</p>
+<ul class="keydates" id="keydates"></ul></section>
+<section class="card"><h2>How you can help</h2><ul>
+<li>Check the next test date and start revising a week before.</li>
+<li>Use the <a href="https://mc-dermott.github.io/s3-physics-revision/" target="_blank" rel="noopener">S3 revision site</a> for lessons, practice questions, simulations and the Skills Gym.</li>
+<li>Each week lists the one-page summaries of the key knowledge for the class worksheets, and the homework question sheet where it is online.</li>
+<li>Homework is set in the week shown. Your teacher will give the hand-in day.</li></ul></section>
+<h2 style="margin-top:26px">Week by week</h2>
+<button class="toggle" id="past" type="button" aria-expanded="false">Show earlier weeks</button>
+<div id="weeks"></div>
+</main>
+<footer>Dates may change, for example because of weather, absence or school events. Term dates are from the Comhairle nan Eilean Siar calendar; please check them against the school calendar.</footer>
+<script>
+// ===== the data: edit here, or ask Claude to regenerate this page =====
+const WEEKS = [
+ {
+  "date": "2026-08-10",
+  "kind": "week",
+  "n": 1,
+  "topics": [
+   "Speed, distance and time"
+  ],
+  "learn": [
+   "Calculate speed, distance and time"
+  ],
+  "events": [],
+  "hw": [
+   "Speed distance time"
+  ],
+  "prac": "",
+  "note": "Pupils return on Thursday 13 August.",
+  "hwlinks": [
+   [
+    "Speed distance time",
+    "https://drive.google.com/file/d/1C9Rq2rXY-hi6LxkNf7jVgjHo79JFvtet/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Speed, distance and time",
+    "https://drive.google.com/file/d/159mIQSOXBRIclAhLIBTwBCFDWZ4-D3yz/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-08-17",
+  "kind": "week",
+  "n": 2,
+  "topics": [
+   "Speed"
+  ],
+  "learn": [
+   "Measure average speed",
+   "Compare instantaneous and average speed",
+   "Measure instantaneous speed",
+   "Draw and read speed-time graphs",
+   "Use units and prefixes (c, m, k)"
+  ],
+  "events": [],
+  "hw": [
+   "Instantaneous speed"
+  ],
+  "prac": "Speed around the school; the air track",
+  "note": "",
+  "hwlinks": [
+   [
+    "Instantaneous speed",
+    "https://drive.google.com/file/d/1cBEV9bZAylHHU7iDB7Xc4oYBTdhqb9GW/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Instantaneous speed",
+    "https://drive.google.com/file/d/1rekBQSRRT_HkshqTyUwpFcAkE8mZn8ai/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-08-24",
+  "kind": "week",
+  "n": 3,
+  "topics": [
+   "Acceleration"
+  ],
+  "learn": [
+   "State what acceleration means",
+   "Calculate acceleration",
+   "Measure acceleration"
+  ],
+  "events": [],
+  "hw": [
+   "Acceleration and speed-time graphs"
+  ],
+  "prac": "The air track",
+  "note": "",
+  "hwlinks": [
+   [
+    "Acceleration and speed-time graphs",
+    "https://drive.google.com/file/d/1IrMhYdyn7BwhTB69v6s1iP9Og_tE3jLy/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Acceleration",
+    "https://drive.google.com/file/d/1bQvHTe1FNFarxhANaJpR1OW7YMAm_Y_O/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-08-31",
+  "kind": "week",
+  "n": 4,
+  "topics": [
+   "Speed-time graphs"
+  ],
+  "learn": [
+   "Use a speed-time graph to calculate acceleration",
+   "Use a speed-time graph to calculate distance travelled"
+  ],
+  "events": [],
+  "hw": [
+   "Distance from speed-time graphs"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [
+   [
+    "Distance from speed-time graphs",
+    "https://drive.google.com/file/d/1Czi-z0LHDpPW9K4jHvcbBp1iHfUJfZay/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Acceleration from speed-time graphs",
+    "https://drive.google.com/file/d/1--qbNYsE-htSYkz7rkS1O96NHkk2Gy_v/view"
+   ],
+   [
+    "Distance from speed-time graphs",
+    "https://drive.google.com/file/d/1wDu4ClhlDiFyrwGhDVMPu7Je-KvzLvZq/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-09-07",
+  "kind": "week",
+  "n": 5,
+  "topics": [
+   "Forces and weight"
+  ],
+  "learn": [
+   "What forces are",
+   "What weight is",
+   "Measure the gravitational field strength",
+   "How to carry out a practical in physics"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "Measuring g",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-09-14",
+  "kind": "week",
+  "n": 6,
+  "topics": [
+   "Weight, forces and friction"
+  ],
+  "learn": [
+   "Weight calculations",
+   "Balanced and unbalanced forces",
+   "Friction"
+  ],
+  "events": [],
+  "hw": [
+   "Weight calculations"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [
+   [
+    "Weight calculations",
+    "https://drive.google.com/file/d/1F2LoyKMtosHN4AwwBBixsqIJBv9Zo_98/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Weight calculations",
+    "https://drive.google.com/file/d/1erFtL2OKKj-ONSiHCcfA0bmdcKqoeOn2/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-09-21",
+  "kind": "week",
+  "n": 7,
+  "topics": [
+   "Buoyancy"
+  ],
+  "learn": [
+   "Why things float or sink"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-09-28",
+  "kind": "week",
+  "n": 8,
+  "topics": [
+   "Newton’s laws"
+  ],
+  "learn": [
+   "Investigate Newton’s second law"
+  ],
+  "events": [],
+  "hw": [
+   "Unbalanced forces"
+  ],
+  "prac": "Newton’s second law on the air track",
+  "note": "",
+  "hwlinks": [
+   [
+    "Unbalanced forces",
+    "https://drive.google.com/file/d/1ZL6XzUx4jxVtHKD37hAx2NHwJNq3lHUu/view"
+   ]
+  ],
+  "lo": [],
+  "worksheets": [
+   [
+    "Unbalanced forces",
+    "https://drive.google.com/file/d/1-T-toJJ8aeaoR-L_8UNjVZDWW20QjoDY/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-10-05",
+  "kind": "week",
+  "n": 9,
+  "topics": [
+   "Newton’s second law"
+  ],
+  "learn": [
+   "The relationship between force, mass and acceleration",
+   "Newton’s second law calculations"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-10-12",
+  "kind": "break",
+  "title": "October break",
+  "note": "School closed.",
+  "worksheets": []
+ },
+ {
+  "date": "2026-10-19",
+  "kind": "week",
+  "n": 11,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-10-26",
+  "kind": "week",
+  "n": 12,
+  "topics": [
+   "Wave characteristics"
+  ],
+  "learn": [
+   "Features of a wave",
+   "Wavelength, frequency, period and wave speed"
+  ],
+  "events": [
+   [
+    "test",
+    "Wave characteristics mini-test"
+   ]
+  ],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": [
+   [
+    "Wave properties",
+    "https://drive.google.com/file/d/1UctuLodH5rcoIdCLuKL4eFHgNWIIJ12T/view"
+   ],
+   [
+    "Frequency and period",
+    "https://drive.google.com/file/d/1NOkxKBQAOvbJAC3cFP8o71McTf6btSDi/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-11-02",
+  "kind": "week",
+  "n": 13,
+  "topics": [
+   "Waves"
+  ],
+  "learn": [
+   "Introduction to waves",
+   "Use units and prefixes (n, micro, M and G)"
+  ],
+  "events": [],
+  "hw": [
+   "Introduction to waves"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": [
+   [
+    "Wave speed",
+    "https://drive.google.com/file/d/1I3p2WfevYniWngSAiN3UqUdUWHjg5o5w/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-11-09",
+  "kind": "week",
+  "n": 14,
+  "topics": [
+   "Waves"
+  ],
+  "learn": [
+   "Calculate with waves",
+   "Diffraction"
+  ],
+  "events": [],
+  "hw": [
+   "Wave characteristics"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": [
+   [
+    "Diffraction",
+    "https://drive.google.com/file/d/1jLMvhy0GNnutfA9uFgRaKQX7u63OLYO3/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-11-16",
+  "kind": "week",
+  "n": 15,
+  "topics": [
+   "Sound"
+  ],
+  "learn": [
+   "How sound is made and travels",
+   "Frequency and amplitude",
+   "Measure the speed of sound"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-11-23",
+  "kind": "week",
+  "n": 16,
+  "topics": [
+   "Sound"
+  ],
+  "learn": [
+   "Sound levels"
+  ],
+  "events": [],
+  "hw": [
+   "Sound"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-11-30",
+  "kind": "week",
+  "n": 17,
+  "topics": [
+   "Sonar"
+  ],
+  "learn": [
+   "Echo and sonar calculations"
+  ],
+  "events": [],
+  "hw": [
+   "Sonar"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": [
+   [
+    "Wave speed and reflection",
+    "https://drive.google.com/file/d/1cnMPUxVctj3mN3WHV3DXT7Vq3BgYw3Z3/view"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "kind": "week",
+  "n": 18,
+  "topics": [
+   "The electromagnetic spectrum"
+  ],
+  "learn": [
+   "The parts of the electromagnetic spectrum and their uses"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "week",
+  "n": 19,
+  "topics": [
+   "Waves revision and test"
+  ],
+  "learn": [
+   "Prepare for the waves test"
+  ],
+  "events": [
+   [
+    "test",
+    "Waves test"
+   ]
+  ],
+  "hw": [
+   "EM radiation"
+  ],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "week",
+  "n": 20,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "Term ends on Tuesday 22 December.",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "break",
+  "title": "Christmas holidays",
+  "note": "School closed until Tuesday 5 January.",
+  "worksheets": []
+ },
+ {
+  "date": "2027-01-04",
+  "kind": "week",
+  "n": 22,
+  "topics": [
+   "Static electricity and current"
+  ],
+  "learn": [
+   "Static electricity",
+   "Electric current"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-01-11",
+  "kind": "week",
+  "n": 23,
+  "topics": [
+   "Current"
+  ],
+  "learn": [
+   "Current calculations",
+   "Current in series and parallel circuits"
+  ],
+  "events": [],
+  "hw": [
+   "Refraction"
+  ],
+  "prac": "Rules for current in series and parallel",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-01-18",
+  "kind": "week",
+  "n": 24,
+  "topics": [
+   "Voltage"
+  ],
+  "learn": [
+   "Voltage in circuits"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-01-25",
+  "kind": "week",
+  "n": 25,
+  "topics": [
+   "Resistance"
+  ],
+  "learn": [
+   "What resistance is"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "How current depends on resistance",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-02-01",
+  "kind": "week",
+  "n": 26,
+  "topics": [
+   "Ohm’s law"
+  ],
+  "learn": [
+   "Use Ohm’s law"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "Rules for voltage in series and parallel",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-02-08",
+  "kind": "week",
+  "n": 27,
+  "topics": [
+   "Potential dividers"
+  ],
+  "learn": [
+   "Calculations and potential dividers"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-02-15",
+  "kind": "week",
+  "n": 28,
+  "topics": [
+   "Non-ohmic components"
+  ],
+  "learn": [
+   "Components that do not obey Ohm’s law"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-02-22",
+  "kind": "week",
+  "n": 29,
+  "topics": [
+   "Transistors"
+  ],
+  "learn": [
+   "Transistors and transistor circuits"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-03-01",
+  "kind": "week",
+  "n": 30,
+  "topics": [
+   "Electric power"
+  ],
+  "learn": [
+   "Calculate electric power"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-03-08",
+  "kind": "week",
+  "n": 31,
+  "topics": [
+   "Electricity revision and assessment"
+  ],
+  "learn": [
+   "Revise electricity"
+  ],
+  "events": [
+   [
+    "test",
+    "Electricity assessment"
+   ]
+  ],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-03-15",
+  "kind": "week",
+  "n": 32,
+  "topics": [
+   "Full course assessment"
+  ],
+  "learn": [],
+  "events": [
+   [
+    "test",
+    "Full course assessment"
+   ]
+  ],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-03-22",
+  "kind": "week",
+  "n": 33,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-03-29",
+  "kind": "break",
+  "title": "Easter holidays",
+  "note": "School closed.",
+  "worksheets": []
+ },
+ {
+  "date": "2027-04-05",
+  "kind": "break",
+  "title": "Easter holidays",
+  "note": "School closed until Monday 12 April.",
+  "worksheets": []
+ },
+ {
+  "date": "2027-04-12",
+  "kind": "week",
+  "n": 36,
+  "topics": [
+   "Kinetic model and pressure"
+  ],
+  "learn": [
+   "The kinetic model",
+   "Pressure, including atmospheric pressure"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-04-19",
+  "kind": "week",
+  "n": 37,
+  "topics": [
+   "Gas laws: temperature and volume"
+  ],
+  "learn": [
+   "Charles’ law",
+   "Write up an experiment"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "How volume depends on temperature",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-04-26",
+  "kind": "week",
+  "n": 38,
+  "topics": [
+   "Gas laws: pressure"
+  ],
+  "learn": [
+   "The pressure and temperature law"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "How pressure depends on volume",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-05-03",
+  "kind": "week",
+  "n": 39,
+  "topics": [
+   "Gas laws: pressure and temperature"
+  ],
+  "learn": [
+   "Gay-Lussac’s law"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "How pressure depends on temperature",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-05-10",
+  "kind": "week",
+  "n": 40,
+  "topics": [
+   "Work experience"
+  ],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-05-17",
+  "kind": "week",
+  "n": 41,
+  "topics": [
+   "Space travel and specific heat capacity"
+  ],
+  "learn": [
+   "Dangers of space travel",
+   "Specific heat capacity calculations",
+   "Plan an experiment"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "Investigating specific heat capacity",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-05-24",
+  "kind": "week",
+  "n": 42,
+  "topics": [
+   "Specific latent heat"
+  ],
+  "learn": [
+   "Global warming",
+   "Specific latent heat calculations",
+   "Plan an experiment"
+  ],
+  "events": [],
+  "hw": [],
+  "prac": "Investigating specific latent heat",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-05-31",
+  "kind": "week",
+  "n": 43,
+  "topics": [
+   "Planets"
+  ],
+  "learn": [],
+  "events": [
+   [
+    "test",
+    "Planets test"
+   ]
+  ],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-06-07",
+  "kind": "week",
+  "n": 44,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-06-14",
+  "kind": "week",
+  "n": 45,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ },
+ {
+  "date": "2027-06-21",
+  "kind": "week",
+  "n": 46,
+  "topics": [],
+  "learn": [],
+  "events": [],
+  "hw": [],
+  "prac": "",
+  "note": "",
+  "hwlinks": [],
+  "lo": [],
+  "worksheets": []
+ }
+];
+// ===== display code =====
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TYPE = {test:"Test", prelim:"Prelim", assign:"Assignment", quiz:"Quiz", review:"Review"};
+const fmt = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", o || {day:"numeric", month:"long"});
+const today = new Date(), iso = d => d.toISOString().slice(0, 10);
+const t = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7);          // Monday of this week
+const thisMon = iso(t);
+const evs = WEEKS.flatMap(w => (w.events || []).map(e => ({date: w.date, type: e[0], text: e[1]})));
+const upcoming = evs.filter(e => e.date >= thisMon && e.type !== "review");
+const nx = upcoming[0];
+let nextHTML = "<h2>Coming up</h2>";
+if (nx) {
+  const weeks = Math.round((new Date(nx.date) - new Date(thisMon)) / 6048e5);
+  nextHTML += `<p class="big">${esc(nx.text)}</p><p>Week beginning ${fmt(nx.date, {weekday:"long", day:"numeric", month:"long"})} ${weeks <= 0 ? "(this week)" : weeks === 1 ? "(next week)" : "(in " + weeks + " weeks)"}</p>`;
+  const more = upcoming.slice(1, 3);
+  if (more.length) nextHTML += "<p class='note'>After that: " + more.map(e => esc(e.text) + ", week of " + fmt(e.date)).join("; ") + ".</p>";
+} else nextHTML += "<p>No more dates are listed. Check with your teacher.</p>";
+document.getElementById("next").innerHTML = nextHTML;
+document.getElementById("keydates").innerHTML = evs.map(e =>
+  `<li class="${e.date < thisMon ? "done" : ""}" ${e.date < thisMon ? 'style="opacity:.6"' : ""}><span class="d">Week of ${fmt(e.date)}</span><span><span class="pill ${e.type}">${TYPE[e.type]}</span>${esc(e.text)}</span></li>`).join("");
+document.getElementById("weeks").innerHTML = WEEKS.map(w => {
+  const past = w.date < thisMon, now = w.date === thisMon;
+  const cls = ["week", w.kind === "break" ? "break" : "", past ? "past" : "", now ? "now" : ""].join(" ");
+  if (w.kind === "break") return `<section class="${cls}" ${past ? "data-past" : ""}><h3>${esc(w.title)} <small>week of ${fmt(w.date)}</small></h3><p class="note">${esc(w.note)}</p></section>`;
+  const topics = (w.topics || []).join("; ") || "No new topic";
+  const ev = (w.events || []).map(e => `<span class="pill ${e[0]}">${TYPE[e[0]]}</span>${esc(e[1])}`).join("<br>");
+  const learn = (w.learn || []).length ? `<div class="row"><span class="lab">We will cover</span><ul>${w.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const lk = (arr) => arr.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ");
+  const hw = (w.hw || []).length ? `<div class="row"><span class="lab">Homework set</span> ${w.hw.map(esc).join(", ")}${(w.hwlinks || []).length ? "<br>Question sheets: " + lk(w.hwlinks) : ""}</div>` : "";
+  const lo = (w.lo || []).length ? `<div class="row"><span class="lab">What is assessed</span> ${lk(w.lo)}</div>` : "";
+  const sum = (w.worksheets || []).length ? `<div class="row"><span class="lab">Key knowledge summaries</span> ${lk(w.worksheets)}</div>` : "";
+  return `<section class="${cls}" ${past ? "data-past" : ""}><h3>${now ? '<span class="tagnow">This week</span>' : ""}Week of ${fmt(w.date)} <small>${esc(topics)}</small></h3>
+    ${ev ? `<div class="row">${ev}</div>` : ""}${lo}${w.prac ? `<div class="row"><span class="lab">Practical</span> ${esc(w.prac)}</div>` : ""}${hw}${learn}${sum}${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}</section>`;
+}).join("");
+const btn = document.getElementById("past");
+function setPast(show) { document.querySelectorAll("[data-past]").forEach(e => e.hidden = !show); btn.textContent = show ? "Hide earlier weeks" : "Show earlier weeks"; btn.setAttribute("aria-expanded", show); }
+btn.addEventListener("click", () => setPast(btn.getAttribute("aria-expanded") !== "true"));
+setPast(false);
+addEventListener("beforeprint", () => setPast(true));
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 COURSES = {  # key: (Drive folder, timeline file, [(Drive unit folder, heading)] in course order)
  "higher": ("Higher Physics", "Higher/Course hub/Parent and pupil guide - Higher Physics.html",
             [("ODU","Our Dynamic Universe"),("Particles","Particles"),("Waves","Waves"),("Electricity","Electricity")]),
- "s3": ("S3 Physics", None, [("Dynamics","Dynamics"),("Waves","Waves")]),
+ "s3": ("S3 Physics", "S3/Course hub/Parent and pupil guide - S3 Physics.html", [("Dynamics","Dynamics"),("Waves","Waves")]),
  "n5": ("N5 Physics", "N5/Course hub/Parent and pupil guide - National 5 Physics.html",
         [("Dynamics","Dynamics"),("PoM","Properties of Matter"),("Electricity","Electricity"),("Waves","Waves"),("Radiation","Radiation"),("Space","Space")]),
 }
