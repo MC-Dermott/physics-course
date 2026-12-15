@@ -145,10 +145,11 @@ def localise(h):
     # static header links have no course in them: send them to the practice page of the course last used
     fix = ("<script>(function(){var c=new URLSearchParams(location.search).get('course');try{c=c||localStorage.getItem('explainTrainer.course')}catch(e){}"
            "if(!/^(n5|higher|ah)$/.test(c||''))return;document.querySelectorAll('a[href=\"../index.html\"]').forEach(function(a){a.href='../'+c+'/practice.html'})})()</script>")
-    return h.replace("</body>", fix + "</body>")
+    return h.replace("</body>", fix + '<script src="../pen.js"></script>' + "</body>")   # write-on-the-page pen
 
 for folder, src, *_ in TRAINERS:
     os.makedirs(os.path.join(here, folder), exist_ok=True)
     h = open(os.path.join(P, "Higher/Explain trainer", src), encoding="utf-8").read()
     open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(localise(h))
+shutil.copy(os.path.join(os.path.expanduser("~/Documents/Projects/Physics/s3-physics-site/site"), "pen.js"), os.path.join(here, "pen.js"))   # shared with the S3 site
 print("built")
