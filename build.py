@@ -15,6 +15,7 @@ TRAINERS = [  # folder, source file, card title, card blurb, icon
  ("flashcards","flashcards.html","Key principle flashcards","Learn the key ideas and terms that answers are built from","🗂️"),
 ]
 SITE = "https://mc-dermott.github.io/explain-trainer/"
+ASSIGN_URL = "https://mc-dermott.github.io/assignment-helper/"   # N5 and Higher assignment practice (source: ~/Documents/Projects/Physics/assignment-helper)
 
 LEVELS = [  # key, title, blurb, group, kwantum hash, trainer course, guide file (or None)
  ("s3","S3 Physics","Dynamics, waves and electricity","BGE","science",None,"S3/Course hub/Parent and pupil guide - S3 Physics.html"),
@@ -127,6 +128,8 @@ for k,t,b,g,kw,course,guide in LEVELS:
     body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{hw}{tl}</ul>'
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
+    if k in ("n5","higher"):
+        items += card(ASSIGN_URL + "?course=" + k, "Assignment helper", "Practise each part of the assignment write-up, then try a full virtual assignment", "🔬", True)
     for folder, src, ttl, blurb, icon in TRAINERS:
         if k == "s3" and folder == "explain": items += card(S3_SITE + "explain.html", ttl, blurb, icon, True)
         elif course: items += card(f"../{folder}/index.html?course={course}", ttl, blurb, icon)
