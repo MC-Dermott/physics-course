@@ -79,6 +79,44 @@ def add_homework_button(h, key):
     h = h.replace("</style>", HW_BTN_CSS + "</style>", 1)
     return h.replace("<main>", "<main>\n" + btn, 1)
 
+
+OUTCOMES = json.load(open(os.path.join(here, "outcomes_data.json"), encoding="utf-8")) if os.path.exists(os.path.join(here, "outcomes_data.json")) else {}
+OUT_CSS = (".lo{margin:6px 0 2px}.lo>summary{cursor:pointer;font-weight:700;color:var(--teal,#1C6670)}.lo h4{margin:14px 0 4px;font-size:1em}"
+           ".lo ul{margin:4px 0 8px;padding-left:1.1em}.lo li{margin:6px 0}.lo .lk{font-size:.86em;color:#4C6367;margin-top:2px;line-height:1.7}"
+           ".lo .lk b{font-weight:700}.lo .lk a{margin-right:.55em;white-space:nowrap}.lo .gpp{font-size:.86em;color:#4C6367;line-height:1.7;margin:2px 0 6px}"
+           ".lo .gpp a{margin-right:.55em;white-space:nowrap}.lo .nt{font-style:italic;font-size:.9em;color:#4C6367}")
+OUT_JS = r"""
+const OUTCOMES = __DATA__;
+const olinks = (arr) => arr.map(s => s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : `<span>${esc(s[0])}</span>`).join(" ");
+function loHTML(w, lk) {
+  const docs = (w.lo || []), oc = OUTCOMES[w.date];
+  if (!docs.length && !oc) return "";
+  let h = `<div class="row"><span class="lab">What is assessed</span> ${docs.length ? lk(docs) : (oc ? esc(oc.title) + ": the learning outcomes are listed below." : "")}`;
+  if (oc) {
+    const n = oc.groups.reduce((a, g) => a + g.rows.length, 0);
+    h += `<details class="lo"><summary>Learning outcomes (${n}), with practice questions and past paper questions</summary>`;
+    oc.groups.forEach(g => {
+      h += `<h4>${esc(g.name)}</h4>`;
+      if (g.note) h += `<p class="nt">${esc(g.note)}</p>`;
+      if ((g.pp || []).length) h += `<p class="gpp"><b>Past paper questions on this topic:</b> ${olinks(g.pp)}</p>`;
+      if ((g.app || []).length) h += `<p class="gpp"><b>Practise in the app:</b> ${olinks(g.app)}</p>`;
+      h += "<ul>" + g.rows.map(r => `<li>${esc(r.t)}${(r.pp.length || r.app.length) ? `<div class="lk">${r.pp.length ? `<b>Past papers:</b> ${olinks(r.pp)} ` : ""}${r.app.length ? `${r.pp.length ? "<br>" : ""}<b>Practise:</b> ${olinks(r.app)}` : ""}</div>` : ""}</li>`).join("") + "</ul>";
+    });
+    h += "</details>";
+  }
+  return h + "</div>";
+}
+"""
+def add_outcomes(h, key):
+    """Learning outcomes (with app practice and past paper question links) in the assessment weeks of a course details page."""
+    data = OUTCOMES.get(key)
+    if not data: return h
+    old = 'const lo = (w.lo || []).length ? `<div class="row"><span class="lab">What is assessed</span> ${lk(w.lo)}</div>` : "";'
+    assert old in h and "// ===== display code =====" in h and "</style>" in h
+    h = h.replace(old, "const lo = loHTML(w, lk);", 1)
+    h = h.replace("// ===== display code =====", OUT_JS.replace("__DATA__", json.dumps({d: a for d, a in data.items()}, ensure_ascii=False)) + "// ===== display code =====", 1)
+    return h.replace("</style>", OUT_CSS + "</style>", 1)
+
 HW_PAGE_CSS = (".hwrow{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);"
                "border-radius:12px;padding:10px 16px;margin:8px 0}.hwrow b{font:700 17px Lexend,sans-serif;color:var(--deep)}"
                ".hwrow .acts{display:flex;gap:8px;flex-wrap:wrap}.hwrow a,.hwrow .na{display:inline-block;border-radius:99px;padding:4px 14px;font-size:16px;font-weight:700;text-decoration:none}"
@@ -116,7 +154,7 @@ for k,t,b,g,kw,course,guide in LEVELS:
         shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")) if os.path.isdir(os.path.join(here,k)) else (os.makedirs(os.path.join(here,k)), shutil.copy(os.path.join(P, guide), os.path.join(here, k, "timeline.html")))
         tp = os.path.join(here, k, "timeline.html")
         _t = open(tp, encoding="utf-8").read()
-        open(tp, "w", encoding="utf-8").write(add_homework_button(_t, k))
+        open(tp, "w", encoding="utf-8").write(add_outcomes(add_homework_button(_t, k), k))
         tl = card("timeline.html", "Course Details", "What we are learning each week, tests and key dates", "🗓️")
     else:
         tl = soon("Course Details", "Coming soon", "🗓️")
