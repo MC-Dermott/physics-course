@@ -158,12 +158,9 @@ for k,t,b,g,kw,course,guide in LEVELS:
         tl = card("timeline.html", "Course Details", "What we are learning each week, tests and key dates", "🗓️")
     else:
         tl = soon("Course Details", "Coming soon", "🗓️")
-    if HWL.get(k):
+    if HWL.get(k):   # reached from the button on Course Details, so no card on the course page
         write(f"{k}/homework.html", homework_page(k, t, HWL[k], ("timeline.html","Course Details") if guide else ("index.html", t)))
-        hw = card("homework.html", "Homework", "Question sheets and solutions, by unit", "📝")
-    else:
-        hw = soon("Homework", "Coming soon", "📝")
-    body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{hw}{tl}</ul>'
+    body = f'<div class="eyebrow">{g} · 2026–27</div><h1>{t}</h1><p class="lead">{b}</p><ul class="list grid3">{learn}{practice}{tl}</ul>'
     write(f"{k}/index.html", page(t, body, "../", crumb))
     items = card(APP_URL, "Practice app", "Scaffolded questions, exam-style questions and past papers", "🧪", True)
     if k in ("n5","higher"):
